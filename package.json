@@ -1,0 +1,16 @@
+{
+  "name": "queen-bee-creations",
+  "version": "1.0.0",
+  "description": "Queen Bee Creations — handmade goods shop",
+  "main": "index.html",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["handmade", "shop", "crafts"],
+  "author": "Deacon Drawdy",
+  "license": "MIT",
+  "engines": {
+    "node": "18.x"
+  }
+}

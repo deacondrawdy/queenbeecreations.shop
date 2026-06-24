@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Winter — Queen Bee Creations</title>
+<meta name="description" content="Handmade winter décor — frosty, cozy, one-of-a-kind pieces crafted with love. Custom orders welcome." />
+
+<meta property="og:title" content="Winter — Queen Bee Creations" />
+<meta property="og:description" content="Handmade frosty winter décor, one-of-a-kind and made with love." />
+<meta property="og:type" content="website" />
+
+<link rel="icon" href="/img/logo.png?v=5" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,500;1,600&family=Nunito+Sans:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --cream:#FBF5E9;
+    --ivory:#FFFDF8;
+    --honey:#C2861A;
+    --honey-bright:#E0A92C;
+    --honey-soft:#F4E4BE;
+    --espresso:#33271A;
+    --ink:#241B10;
+    --soft:#6E5C44;
+    --line:rgba(51,39,26,.13);
+    --maxw:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream);color:var(--espresso);
+    font-family:'Nunito Sans',sans-serif;font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%23C2861A' stroke-opacity='0.06' stroke-width='2'%3E%3Cpath d='M28 0 L56 16 L56 50 L28 66 L0 50 L0 16 Z'/%3E%3Cpath d='M28 66 L56 82 L56 116 L28 132 L0 116 L0 82 Z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .display{font-family:'Playfair Display',serif}
+  .script{font-family:'Caveat',cursive}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  h1,h2,h3,h4,.kicker,.tag,.sign{text-wrap:balance}
+  p{text-wrap:pretty}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;position:relative;z-index:2}
+
+  /* ---------- Announcement bar ---------- */
+  .announce{background:var(--ink);color:var(--honey-soft);text-align:center;font-size:13.5px;
+    font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;position:relative;z-index:3}
+  .announce b{color:var(--honey-bright)}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,245,233,.9);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:94px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{height:81px;width:auto}
+  .brand .bn{font-family:'Playfair Display',serif;font-weight:800;font-size:20px;line-height:1;color:var(--ink);letter-spacing:.01em}
+  .brand .bn small{display:block;font-family:'Caveat',cursive;font-weight:700;font-size:16px;color:var(--honey);letter-spacing:.02em}
+  nav{display:flex;align-items:center;gap:30px}
+  nav a{font-weight:700;font-size:15.5px;color:var(--espresso);transition:color .15s}
+  nav a:hover{color:var(--honey)}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:800;border-radius:999px;white-space:nowrap;
+    transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+  .btn-gold{background:var(--honey);color:#fff;padding:13px 24px;font-size:15.5px;box-shadow:0 8px 22px rgba(194,134,26,.28)}
+  .btn-gold:hover{transform:translateY(-2px);background:var(--honey-bright);box-shadow:0 12px 28px rgba(194,134,26,.4)}
+  .btn-outline{border:1.5px solid var(--espresso);color:var(--espresso);padding:11.5px 24px;font-size:15.5px}
+  .btn-outline:hover{border-color:var(--honey);color:var(--honey)}
+  .navtoggle{display:none;background:none;border:none;cursor:pointer;padding:6px}
+  .navtoggle svg{width:30px;height:30px;color:var(--ink)}
+
+  /* ---------- Sections ---------- */
+  section{padding:84px 0;position:relative}
+
+  /* ---------- Product grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px}
+  .card{background:var(--ivory);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(51,39,26,.14)}
+  .card .ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--honey-soft)}
+  .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+  .card:hover .ph img{transform:scale(1.05)}
+  .card .body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+  .card h3{font-family:'Playfair Display',serif;font-weight:700;font-size:21px;color:var(--ink);line-height:1.15;margin-bottom:6px}
+  .card .desc{font-size:15px;color:var(--soft);margin-bottom:16px;flex:1}
+  .card .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+  .card .price{font-family:'Playfair Display',serif;font-weight:800;font-size:23px;color:var(--honey)}
+  .card .buy{background:var(--ink);color:#fff;font-weight:800;font-size:14.5px;padding:11px 18px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:7px;transition:background .15s ease,transform .15s ease}
+  .card .buy:hover{background:var(--honey);transform:translateY(-1px)}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:#d9c9ad;padding:56px 0 30px}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+  .foot .fb{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .foot .fb img{height:54px;background:#fff;border-radius:12px;padding:5px}
+  .foot .fb b{font-family:'Playfair Display',serif;font-size:19px;color:#fff}
+  .foot p{font-size:15px;color:#c4b393;max-width:34ch}
+  .foot h4{font-family:'Playfair Display',serif;font-size:17px;color:var(--honey-bright);margin-bottom:14px}
+  .foot a{display:block;color:#d9c9ad;font-size:15px;padding:4px 0;transition:color .15s}
+  .foot a:hover{color:var(--honey-bright)}
+  .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:22px;text-align:center;
+    font-size:13.5px;color:#9b8a6e}
+  .copy b{color:var(--honey-bright)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Category page ---------- */
+  .cat-hero{padding:58px 0 6px;text-align:center}
+  .crumb{display:inline-block;font-weight:700;font-size:14.5px;color:var(--honey);margin-bottom:16px}
+  .crumb:hover{color:var(--honey-bright)}
+  .cat-hero .kicker{font-family:'Caveat',cursive;font-weight:700;font-size:26px;color:var(--honey);line-height:1}
+  .cat-hero h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(36px,5.4vw,58px);
+    color:var(--ink);margin:4px 0 12px;letter-spacing:-.01em}
+  .cat-hero p{color:var(--soft);font-size:18px;max-width:60ch;margin:0 auto}
+  .products{padding:34px 0 84px}
+  .cat-cta{text-align:center;margin:60px auto 0;max-width:560px}
+  .cat-cta h2{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(24px,3.4vw,32px);color:var(--ink);margin-bottom:10px}
+  .cat-cta p{color:var(--soft);font-size:17px;margin-bottom:20px}
+
+  @media(max-width:880px){
+    nav{display:none}
+    .navtoggle{display:block}
+    .foot{grid-template-columns:1fr 1fr;gap:28px}
+    .foot .brandcol{grid-column:1/-1}
+  }
+  @media(max-width:560px){
+    section{padding:60px 0}
+    .foot{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="announce"><b>✦</b> Handmade in the USA &nbsp;·&nbsp; One-of-a-kind décor for every season &amp; celebration &nbsp;·&nbsp; Custom orders welcome <b>✦</b></div>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap bar">
+    <a href="/index.html#top" class="brand" aria-label="Queen Bee Creations home">
+      <img src="/img/logo.png?v=5" alt="Queen Bee Creations logo" />
+      <span class="bn">Queen Bee Creations<small>handmade with love</small></span>
+    </a>
+    <nav>
+      <a href="/index.html#collections">Collections</a>
+      <a href="/index.html#custom">Custom Orders</a>
+      <a href="/index.html#about">Meet The Maker</a>
+      <a class="btn btn-gold" href="/index.html#collections">Shop the Collection</a>
+    </nav>
+    <button class="navtoggle" aria-label="Menu" onclick="location.href='/index.html#collections'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ============ CATEGORY HERO ============ -->
+<section class="cat-hero">
+  <div class="wrap">
+    <a class="crumb" href="/index.html#collections">← Shop by Theme</a>
+    <div class="kicker">Frosted &amp; snug</div>
+    <h1 class="display">Winter</h1>
+    <p>Handmade warmth for the frostiest season — snug, snowy, and one-of-a-kind. Each piece is made to order, so no two are ever quite the same.</p>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="products">
+  <div class="wrap">
+    <!-- Prices are placeholders ($—). Descriptions are first-draft — review/edit as needed. -->
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="ph"><img src="/img/products/winter/black-hat-snowman.jpg" alt="Black Hat Snowman handmade winter décor" loading="lazy" /></div>
+        <div class="body">
+          <h3>Black Hat Snowman</h3>
+          <p class="desc">A dapper snowman in a black top hat and cozy scarf — frosty, friendly, and ready to brighten the longest winter nights.</p>
+          <div class="row"><span class="price">$—</span><a class="buy" href="https://www.facebook.com/profile.php?id=61579909586760" target="_blank" rel="noopener">Order ▸</a></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><img src="/img/products/winter/candied-ice-snowman.jpg" alt="Candied Ice Snowman handmade winter décor" loading="lazy" /></div>
+        <div class="body">
+          <h3>Candied Ice Snowman</h3>
+          <p class="desc">A frosty blue snowman dusted in candied ice — all sparkle and chill, like the season's first snowfall in handmade form.</p>
+          <div class="row"><span class="price">$—</span><a class="buy" href="https://www.facebook.com/profile.php?id=61579909586760" target="_blank" rel="noopener">Order ▸</a></div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="cat-cta">
+      <h2 class="display">Don't see your dream piece?</h2>
+      <p>Every creation is made to order — tell me your colors, theme, and style and I'll craft something just for you.</p>
+      <a class="btn btn-gold" href="/index.html#custom">Request a Custom Piece</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="brandcol">
+        <div class="fb"><img src="/img/logo.png?v=5" alt="" /><b>Queen Bee Creations</b></div>
+        <p>Handmade primitive, Americana &amp; farmhouse décor — made with love, one piece at a time. Est. 2025.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="/index.html#collections">Shop by Theme</a>
+        <a href="/index.html#custom">Custom Orders</a>
+        <a href="/index.html#about">Meet The Maker</a>
+      </div>
+      <div>
+        <h4>Find Me</h4>
+        <a href="https://www.facebook.com/profile.php?id=61579909586760" target="_blank" rel="noopener">Facebook</a>
+        <a href="/index.html#custom">Message to Order</a>
+      </div>
+    </div>
+    <div class="copy">Handcrafted with love &nbsp;·&nbsp; <b>Queen Bee Creations</b> &nbsp;·&nbsp; © <span id="yr"></span> · Est. 2025</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3*70)+'ms';io.observe(el);});
+</script>
+</body>
+</html>
