@@ -1,0 +1,9 @@
+{
+  // Static-asset-only Worker for Queen Bee Creations.
+  // No server code runs — Cloudflare just serves the files in this repo.
+  "name": "queenbeecreations-shop",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "."
+  }
+}
