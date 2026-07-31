@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Checkout Cancelled — Queen Bee Creations</title>
+<meta name="description" content="Your checkout was cancelled. Your cart is still saved." />
+<meta name="robots" content="noindex" />
+
+<link rel="icon" href="/img/logo.png?v=5" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,500;1,600&family=Nunito+Sans:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --cream:#FBF5E9;
+    --ivory:#FFFDF8;
+    --honey:#C2861A;
+    --honey-bright:#E0A92C;
+    --honey-soft:#F4E4BE;
+    --espresso:#33271A;
+    --ink:#241B10;
+    --soft:#6E5C44;
+    --line:rgba(51,39,26,.13);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--cream);color:var(--espresso);
+    font-family:'Nunito Sans',sans-serif;font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;display:grid;place-items:center;padding:40px 22px;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%23C2861A' stroke-opacity='0.06' stroke-width='2'%3E%3Cpath d='M28 0 L56 16 L56 50 L28 66 L0 50 L0 16 Z'/%3E%3Cpath d='M28 66 L56 82 L56 116 L28 132 L0 116 L0 82 Z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .card{
+    position:relative;z-index:1;max-width:560px;width:100%;text-align:center;
+    background:var(--ivory);border:1px solid var(--line);border-radius:20px;
+    padding:52px 40px;box-shadow:0 18px 48px rgba(36,27,16,.1);
+  }
+  .card img.logo{height:96px;width:auto;margin:0 auto 22px}
+  h1{font-family:'Playfair Display',serif;font-weight:800;font-size:31px;color:var(--ink);line-height:1.2}
+  p.lede{margin-top:14px;color:var(--soft);font-size:16.5px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:15.5px;
+    padding:14px 26px;border-radius:999px;transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn-gold{background:var(--honey);color:#fff;box-shadow:0 8px 22px rgba(194,134,26,.28)}
+  .btn-gold:hover{transform:translateY(-2px);background:var(--honey-bright)}
+  .btn-outline{border:1.5px solid var(--espresso);color:var(--espresso);padding:12.5px 26px}
+  .btn-outline:hover{border-color:var(--honey);color:var(--honey)}
+</style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="/img/logo.png?v=5" alt="Queen Bee Creations" />
+    <h1>No worries — nothing was charged.</h1>
+    <p class="lede">
+      Your checkout was cancelled and your cart is still saved,
+      right where you left it. Take your time.
+    </p>
+    <div class="btns">
+      <a class="btn btn-gold" href="/index.html#collections">Back to the Shop &#9656;</a>
+      <a class="btn btn-outline" href="/index.html#custom">Request a Custom Piece</a>
+    </div>
+  </main>
+
+  <script src="/cart.js" defer></script>
+</body>
+</html>

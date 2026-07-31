@@ -1,9 +1,26 @@
 {
-  // Static-asset-only Worker for Queen Bee Creations.
-  // No server code runs — Cloudflare just serves the files in this repo.
+  // Queen Bee Creations — static site plus a Stripe Checkout endpoint.
+  //
+  // Static files are served first; the Worker in worker.js only runs for paths
+  // that don't match a file (i.e. /api/checkout).
+  //
+  // The Stripe secret is NOT stored here. Set it once with:
+  //   npx wrangler secret put STRIPE_SECRET_KEY
   "name": "queenbeecreations-shop",
+  "main": "worker.js",
   "compatibility_date": "2025-06-01",
+  // Only ./public is published. Anything outside it (worker source, configs,
+  // .dev.vars) is unreachable by construction rather than by a blocklist.
+  // html_handling "none" serves /halloween.html at its literal path, so the
+  // site's 63 explicit .html links don't each eat a 307 redirect. The tradeoff
+  // is that "/" no longer auto-maps to index.html, so the Worker serves it
+  // through the ASSETS binding below.
   "assets": {
-    "directory": "."
+    "directory": "./public",
+    "html_handling": "none",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
   }
 }

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "halloween-the-sinister-snack",
+    "page": "halloween",
+    "name": "The Sinister Snack",
+    "desc": "Straight from the Evil Queen's pantry — a glossy green poison apple crowned with a melting skull-white grin, nestled in a little black cauldron stamped \"Poison.\" Go on, dearie… take a bite.",
+    "image": "/img/products/halloween/poison-apple.jpg?v=3",
+    "price_cents": 4000
+  },
+  {
+    "id": "halloween-the-boo-ze-bottle",
+    "page": "halloween",
+    "name": "The Boo-ze Bottle",
+    "desc": "A wisp of a ghost bottled under a mossy, skull-marked cork — one of our \"Highly Spirited Boos,\" best kept in moonlight. Pocket-sized haunting, sealed in glass.",
+    "image": "/img/products/halloween/ghost-in-jar.jpg?v=3",
+    "price_cents": 1500
+  },
+  {
+    "id": "halloween-gourd-geously-grave",
+    "page": "halloween",
+    "name": "Gourd-geously Grave",
+    "desc": "For the certifiably pumpkin-obsessed — a stacked wood-block sign crowned with a grinning jack-o'-lantern and a little winged \"RIP\" tombstone. Headstone humor for the mantel.",
+    "image": "/img/products/halloween/really-into-pumpkins.jpg?v=3",
+    "price_cents": 3500
+  },
+  {
+    "id": "halloween-hocus-pocus-huddle-stack",
+    "page": "halloween",
+    "name": "Hocus Pocus Huddle-Stack",
+    "desc": "Come in… for a spell. A stacked trio of hand-painted blocks topped with a bubbling \"Hocus Pocus\" cauldron and a tiny witch's broom — Sanderson-sister approved.",
+    "image": "/img/products/halloween/hocus-pocus.jpg?v=3",
+    "price_cents": 2500
+  },
+  {
+    "id": "halloween-the-grumpy-gourds",
+    "page": "halloween",
+    "name": "The Grumpy Gourds",
+    "desc": "A devilish duo of handmade jack-o'-lanterns — soft fabric bellies, burlap-and-twine stems, and stitched grins that glow best by moonlight. Sold as a pair of pure mischief.",
+    "image": "/img/products/halloween/moonlight-pumpkins.jpg?v=3",
+    "price_cents": 2000
+  },
+  {
+    "id": "halloween-a-grave-invitation",
+    "page": "halloween",
+    "name": "A Grave Invitation",
+    "desc": "Welcome, foolish mortals… an arched Haunted-Mansion sign with a rising moon and a ghostly housewarming silhouette. Your own little piece of the mansion.",
+    "image": "/img/products/halloween/welcome-foolish-mortals.jpg?v=3",
+    "price_cents": 3000
+  },
+  {
+    "id": "halloween-big-nosed-boopable-batty",
+    "page": "halloween",
+    "name": "Big Nosed Boopable Batty",
+    "desc": "A batty little fellow with felt wings, a pom-pom nose, a polka-dot bow tie, and the tiniest fangs — googly-eyed and grinning. Just don't feed him after dark.",
+    "image": "/img/products/halloween/bat-cylinder.jpg?v=3",
+    "price_cents": 1800
+  },
+  {
+    "id": "halloween-the-curated-cackle-sack",
+    "page": "halloween",
+    "name": "The Curated Cackle-Sack",
+    "desc": "A vintage-style \"Trick or Treat\" sack — dancing black cat and all — stuffed to the brim with handmade faux goodies, from a caramel apple to a popcorn ball. All treats, no tricks.",
+    "image": "/img/products/halloween/trick-or-treat-bag.jpg?v=3",
+    "price_cents": 6000
+  },
+  {
+    "id": "halloween-franken-full-of-fun-basket",
+    "page": "halloween",
+    "name": "Franken Full of Fun Basket",
+    "desc": "A green little monster of a treat box — bolts, stitches, and a goofy Franken-grin — ready to haul your candy in style. He's alive… and hungry for sweets.",
+    "image": "/img/products/halloween/franken-basket.jpg?v=3",
+    "price_cents": 2500
+  },
+  {
+    "id": "halloween-boo-tiful-countdown",
+    "page": "halloween",
+    "name": "Boo-tiful Countdown",
+    "desc": "Count down to the big night with a standup \"31\" — a witch-hatted, polka-dotted \"3\" and a spiderweb \"1\" crowned with a grinning jack-o'-lantern, a wee ghost, and a tombstone. The only date that matters all October.",
+    "image": "/img/products/halloween/31-standup.jpg?v=3",
+    "price_cents": 3500
+  },
+  {
+    "id": "halloween-chilling-reflections",
+    "page": "halloween",
+    "name": "Chilling Reflections",
+    "desc": "Magic mirror on the wall… give me chills this haunted fall. A bewitched looking-glass piece for the fairest — and spookiest — shelf of them all.",
+    "image": "/img/products/halloween/mirror-mirror.jpg?v=3",
+    "price_cents": 1800
+  },
+  {
+    "id": "halloween-midnight-snack-attack-cursed-pumpkin-seeds",
+    "page": "halloween",
+    "name": "Midnight Snack Attack-Cursed Pumpkin Seeds",
+    "desc": "A glossy black jack-o'-lantern perched atop a glass apothecary jar of \"Cursed Pumpkin Seeds\" — do not consume after midnight. Monochrome mischief with a wicked grin.",
+    "image": "/img/products/halloween/black-white-pumpkin.jpg?v=3",
+    "price_cents": 1800
+  },
+  {
+    "id": "halloween-a-hay-day-in-october",
+    "page": "halloween",
+    "name": "A \"HAY\" Day In October",
+    "desc": "A cheery stacked sign stating the obvious — it's October, and it's positively gourd-geous. Pumpkins, gourds, and harvest charm for the autumn mantel.",
+    "image": "/img/products/halloween/october-gourd-geous.jpg",
+    "price_cents": 2000
+  },
+  {
+    "id": "halloween-a-corny-delight",
+    "page": "halloween",
+    "name": "A \"Corny\" Delight",
+    "desc": "For the snacker who counts candy corn as a serving of vegetables — a tongue-in-cheek sign piled high with the sweetest \"veggie\" of the season.",
+    "image": "/img/products/halloween/candy-corn-veggie.jpg",
+    "price_cents": 1800
+  },
+  {
+    "id": "halloween-jack-s-secret-stash",
+    "page": "halloween",
+    "name": "Jack's Secret Stash",
+    "desc": "A grinning jack-o'-lantern glowing atop its perch with a cheerful \"Happy Haunting\" wish. Classic Halloween charm, candle-warm and handmade.",
+    "image": "/img/products/halloween/happy-haunting-pumpkin.jpg",
+    "price_cents": 3500
+  },
+  {
+    "id": "halloween-the-bewitched-boo-tique-greeter",
+    "page": "halloween",
+    "name": "The Bewitched Boo-tique Greeter",
+    "desc": "A wild orange-haired little witch wishing you a \"Happy Haunting\" — equal parts spooky and sweet, and always ready to stir up mischief.",
+    "image": "/img/products/halloween/happy-haunting-witch.jpg?v=3",
+    "price_cents": 3500
+  },
+  {
+    "id": "halloween-a-bottle-of-boo-ze-for-your-spirits",
+    "page": "halloween",
+    "name": "A Bottle of \"Boo-ze\" For Your Spirits",
+    "desc": "A ghostly \"Bottle of Boos\" — a wispy little spirit corked up with a \"Witch's Brew\" tag. Pour yourself a little fright.",
+    "image": "/img/products/halloween/bottle-of-boos.jpg?v=3",
+    "price_cents": 1800
+  },
+  {
+    "id": "halloween-the-boo-jee-glamour-apple",
+    "page": "halloween",
+    "name": "The \"Boo-Jee\" Glamour Apple",
+    "desc": "A boo-jee candy apple in blushing pink with a satin bow — fancy, glittery, and far too pretty to eat.",
+    "image": "/img/products/halloween/boo-jee-apple.jpg",
+    "price_cents": 2000
+  },
+  {
+    "id": "halloween-autumn-s-darling-d-cor",
+    "page": "halloween",
+    "name": "Autumn's Darling Décor",
+    "desc": "A plump pumpkin dressed in candy-corn stripes — orange, white, and golden — the sweetest gourd on the shelf.",
+    "image": "/img/products/halloween/candy-corn-pumpkin.jpg",
+    "price_cents": 2000
+  },
+  {
+    "id": "christmas-gingerbread-man-cookie-box",
+    "page": "christmas",
+    "name": "Gingerbread Man Cookie Box",
+    "desc": "A plump gingerbread man grinning from his candy-trimmed box — all the cozy-kitchen charm of fresh-baked cookies, no oven required.",
+    "image": "/img/products/christmas/gingerbread-man-box.jpg",
+    "price_cents": null
+  },
+  {
+    "id": "christmas-peppermint-hot-cocoa-stack",
+    "page": "christmas",
+    "name": "Peppermint Hot Cocoa Stack",
+    "desc": "A stacked \"Cocoa Shop\" tier piled with peppermint hot-cocoa sweetness — the coziest little corner of Christmas, mug optional.",
+    "image": "/img/products/christmas/hot-cocoa-stack.jpg?v=2",
+    "price_cents": null
+  },
+  {
+    "id": "christmas-cozy-christmas-snowman",
+    "page": "christmas",
+    "name": "Cozy Christmas Snowman",
+    "desc": "A jolly snowman wishing you \"A Cozy Christmas to All\" — merry, bright, and handmade for the mantel.",
+    "image": "/img/products/christmas/cozy-christmas-snowman.jpg",
+    "price_cents": null
+  },
+  {
+    "id": "christmas-reindeer-feed",
+    "page": "christmas",
+    "name": "Reindeer Feed",
+    "desc": "A jar of magic \"Reindeer Feed\" to sprinkle out on Christmas Eve — a sweet bit of holiday tradition for the little believers.",
+    "image": "/img/products/christmas/reindeer-feed.jpg",
+    "price_cents": null
+  },
+  {
+    "id": "christmas-who-hash",
+    "page": "christmas",
+    "name": "Who Hash",
+    "desc": "Straight from Grinch's Grocery — a tin of \"Who Hash\" for your whoviest Christmas display. A wink to every Who down in Whoville.",
+    "image": "/img/products/christmas/who-hash.jpg",
+    "price_cents": null
+  },
+  {
+    "id": "christmas-gingerbread-cookies",
+    "page": "christmas",
+    "name": "Gingerbread Cookies",
+    "desc": "A batch of handmade gingerbread heart cookies, gingham trim and all — the scent of Christmas baking, made to keep.",
+    "image": "/img/products/christmas/gingerbread-cookies.jpg",
+    "price_cents": null
+  },
+  {
+    "id": "christmas-hand-rolled-candy-canes",
+    "page": "christmas",
+    "name": "Hand-Rolled Candy Canes",
+    "desc": "A bundle of hand-rolled candy canes tucked into winter greenery — peppermint-striped and merry, the classic Christmas sweet.",
+    "image": "/img/products/christmas/candy-canes.jpg",
+    "price_cents": null
+  },
+  {
+    "id": "fall-small-slice-of-harvest-happiness",
+    "page": "fall",
+    "name": "Small Slice of Harvest Happiness",
+    "desc": "A fake-bake mini pumpkin pie so realistic you'll reach for a fork — golden crust, zero calories, all autumn coziness.",
+    "image": "/img/products/fall/pumpkin-mini-pie.jpg",
+    "price_cents": null
+  },
+  {
+    "id": "thanksgiving-pumpkin-mini-pie",
+    "page": "thanksgiving",
+    "name": "Pumpkin Mini Pie",
+    "desc": "A fake-bake mini pumpkin pie so realistic you'll reach for a fork — golden crust, zero calories, all autumn coziness.",
+    "image": "/img/products/thanksgiving/pumpkin-mini-pie.jpg",
+    "price_cents": null
+  },
+  {
+    "id": "winter-black-hat-snowman",
+    "page": "winter",
+    "name": "Black Hat Snowman",
+    "desc": "A dapper snowman in a black top hat and cozy scarf — frosty, friendly, and ready to brighten the longest winter nights.",
+    "image": "/img/products/winter/black-hat-snowman.jpg",
+    "price_cents": null
+  },
+  {
+    "id": "winter-candied-ice-snowman",
+    "page": "winter",
+    "name": "Candied Ice Snowman",
+    "desc": "A frosty blue snowman dusted in candied ice — all sparkle and chill, like the season's first snowfall in handmade form.",
+    "image": "/img/products/winter/candied-ice-snowman.jpg",
+    "price_cents": null
+  }
+]
