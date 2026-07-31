@@ -4,12 +4,16 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 
+// Static files live in ./public. Nothing outside it is servable.
+// Note: this server has no /api/checkout — use `npx wrangler dev` to test checkout.
+const ROOT = path.join(__dirname, 'public');
+
 const server = http.createServer((req, res) => {
   let filePath = req.url === '/' ? '/index.html' : req.url.split('?')[0];
-  filePath = path.join(__dirname, filePath);
+  filePath = path.join(ROOT, filePath);
 
   // Security: prevent directory traversal
-  if (!filePath.startsWith(__dirname)) {
+  if (!filePath.startsWith(ROOT)) {
     res.writeHead(403);
     res.end('Forbidden');
     return;
@@ -17,7 +21,7 @@ const server = http.createServer((req, res) => {
 
   fs.stat(filePath, (err, stats) => {
     if (err || stats.isDirectory()) {
-      filePath = path.join(__dirname, 'index.html');
+      filePath = path.join(ROOT, 'index.html');
     }
 
     const ext = path.extname(filePath).toLowerCase();

@@ -10,3 +10,7 @@ nul
 *.tmp
 .gstack/
 node_modules/
+
+# Local Worker dev secrets — never commit
+.dev.vars
+.wrangler/
