@@ -238,5 +238,45 @@
     "desc": "A frosty blue snowman dusted in candied ice — all sparkle and chill, like the season's first snowfall in handmade form.",
     "image": "/img/products/winter/candied-ice-snowman.jpg",
     "price_cents": null
+  },
+  {
+    "id": "beespoke-the-spellbound-sisters",
+    "page": "beespoke-laser",
+    "name": "The Spellbound Sisters",
+    "desc": "Three witchy sisters, each with her own layered companions: a black cat and jack-o'-lantern, a bat and a little ghost, a spider and a grinning pumpkin. Paint their hair wild and their dresses wicked.",
+    "image": "/img/products/laser/sister-trio-painted.jpg?v=1",
+    "price_cents": 1500
+  },
+  {
+    "id": "beespoke-amok-amok-amok-trio",
+    "page": "beespoke-laser",
+    "name": "Amok, Amok, Amok Trio",
+    "desc": "Sarah, Winifred, and Mary, with their names engraved right into the base. Two brooms and one very trusty vacuum are layered on top. All three are ready for a coat of curse-worthy color.",
+    "image": "/img/products/laser/run-amok-painted.jpg?v=1",
+    "price_cents": 1500
+  },
+  {
+    "id": "beespoke-witch-life-round",
+    "page": "beespoke-laser",
+    "name": "Witch Life Round",
+    "desc": "A plank-style round with a starry witch hat, \"WITCH life\" lettering, and a broom ride gone sideways: striped stockings, buckled boots, and bows. It makes a perfect door hanger once it's painted.",
+    "image": "/img/products/laser/witch-life-painted.jpg?v=1",
+    "price_cents": 1500
+  },
+  {
+    "id": "beespoke-feelin-corny",
+    "page": "beespoke-laser",
+    "name": "Feelin' Corny",
+    "desc": "A chunky three-tier candy corn with a cut-out primitive star and an engraved \"feelin' Corny\" tag. Paint the stripes, distress the edges, and string it together for fall.",
+    "image": "/img/products/laser/feelin-corny-painted.jpg?v=1",
+    "price_cents": 1500
+  },
+  {
+    "id": "beespoke-gingerbread-kisses",
+    "page": "beespoke-laser",
+    "name": "Gingerbread Kisses",
+    "desc": "A plump gingerbread man with heart eyes, three little buttons, squiggly icing trim, and an engraved \"Gingerbread Kisses\" tag. He just needs his frosting and a speckle of spice.",
+    "image": "/img/products/laser/gingerbread-painted.jpg?v=1",
+    "price_cents": 1800
   }
 ]
