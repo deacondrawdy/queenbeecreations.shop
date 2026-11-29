@@ -278,5 +278,237 @@
     "desc": "A plump gingerbread man with heart eyes, three little buttons, squiggly icing trim, and an engraved \"Gingerbread Kisses\" tag. He just needs his frosting and a speckle of spice.",
     "image": "/img/products/laser/gingerbread-painted.jpg?v=1",
     "price_cents": 1800
+  },
+  {
+    "id": "beespoke-christmas-tree-farm",
+    "page": "beespoke-laser",
+    "name": "Christmas Tree Farm Round",
+    "desc": "A big red-barn round with a wreath on the hayloft door, a row of pines, scalloped trim, and layered \"Christmas Tree Farm\" lettering. Tie on a plaid bow and it's ready for the front door.",
+    "image": "/img/products/laser/christmas-tree-farm-painted.jpg?v=1",
+    "price_cents": 2500
+  },
+  {
+    "id": "beespoke-moodolph",
+    "page": "beespoke-laser",
+    "name": "Moodolph the Red Nosed Highland",
+    "desc": "A shaggy Highland calf in reindeer antlers peeks over the bottom of a plank round, with \"Moodolph the Red Nosed Highland\" arched across the top. Save your brightest red for that nose.",
+    "image": "/img/products/laser/moodolph-painted.jpg?v=1",
+    "price_cents": 1800
+  },
+  {
+    "id": "beespoke-snowflakes-on-my-nose",
+    "page": "beespoke-laser",
+    "name": "Snowflakes on My Nose",
+    "desc": "A spectacled snowman in a towering top hat that reads \"Snowflakes that tickle the tip of my nose,\" with a carrot nose and a snowflake on the brim. Paint it classic or go all-out plaid.",
+    "image": "/img/products/laser/snowflakes-on-my-nose-painted.jpg?v=1",
+    "price_cents": 2000
+  },
+  {
+    "id": "beespoke-santa-tracker",
+    "page": "beespoke-laser",
+    "name": "Santa Tracker Round",
+    "desc": "A wide-eyed reindeer tangled up in a string of Christmas lights, with \"Santa Tracker\" lettering up top and a scannable QR code engraved right on his nose.",
+    "image": "/img/products/laser/santa-tracker-painted.jpg?v=1",
+    "price_cents": 1500
+  },
+  {
+    "id": "beespoke-cardinal-snowman",
+    "page": "beespoke-laser",
+    "name": "Cardinal Snowman",
+    "desc": "A chunky standing snowman with a tall top hat, two cardinals perched on the brim, a sprig of greenery, and button eyes. Plaid scarf and red birds optional, but highly encouraged.",
+    "image": "/img/products/laser/cardinal-snowman-painted.jpg?v=1",
+    "price_cents": 1800
+  },
+  {
+    "id": "beespoke-candy-forest-trees",
+    "page": "beespoke-laser",
+    "name": "Candy Forest Tree Trio",
+    "desc": "Three tall tabletop trees, each topped with a peppermint swirl and carved with gingerbread men, lattice, hearts, and dots. Sold as a set of three in graduated heights.",
+    "image": "/img/products/laser/candy-forest-trees-painted.jpg?v=1",
+    "price_cents": 3200
+  },
+  {
+    "id": "beespoke-baking-spirits-bright",
+    "page": "beespoke-laser",
+    "name": "Baking Spirits Bright Mrs. Claus",
+    "desc": "Mrs. Claus in her round glasses and bun, holding a \"Baking Spirits Bright\" sign and a tray of fresh cookies. A sweet one for the kitchen windowsill.",
+    "image": "/img/products/laser/baking-spirits-bright-painted.jpg?v=1",
+    "price_cents": 1500
+  },
+  {
+    "id": "beespoke-cookie-baker-gingerbread",
+    "page": "beespoke-laser",
+    "name": "Cookie Baker Gingerbread",
+    "desc": "A gingerbread baker in a puffy chef's hat peeks over a rolling-pin sign engraved \"Cookies,\" with his mitts resting on the handles. It's made for the kitchen counter.",
+    "image": "/img/products/laser/cookie-baker-gingerbread-painted.jpg?v=1",
+    "price_cents": 1500
+  },
+  {
+    "id": "beespoke-gingerbread-sweethearts",
+    "page": "beespoke-laser",
+    "name": "Gingerbread Sweethearts",
+    "desc": "A standing gingerbread pair, one holding a heart cookie and one with a peppermint lollipop, both in bow ties and icing trim. Sold as a set of two on stands.",
+    "image": "/img/products/laser/gingerbread-sweethearts-painted.jpg?v=1",
+    "price_cents": 1500
+  },
+  {
+    "id": "beespoke-baby-its-cold-outside",
+    "page": "beespoke-laser",
+    "name": "Baby It's Cold Outside Trio",
+    "desc": "Three stacked snowmen in a top hat, a scarf, and a bow, filled with lacy snowflakes and \"Baby It's Cold Outside\" script. Sold as a set of three on stands.",
+    "image": "/img/products/laser/baby-its-cold-outside-painted.jpg?v=1",
+    "price_cents": 2500
+  },
+  {
+    "id": "beespoke-sweet-treat-pops",
+    "page": "beespoke-laser",
+    "name": "Sweet Treat Pops",
+    "desc": "A trio of lollipop-style pops: a snowman, Santa, and a peppermint swirl, each tied with a layered bow. Sold as a set of three.",
+    "image": "/img/products/laser/sweet-treat-pops-painted.jpg?v=1",
+    "price_cents": 1500
+  },
+  {
+    "id": "beespoke-believe-cardinals",
+    "page": "beespoke-laser",
+    "name": "Believe with Cardinals",
+    "desc": "A swirly freestanding \"Believe\" with two cardinals perched on the letters and snowflakes tucked in between, set on its own base for the mantel.",
+    "image": "/img/products/laser/believe-cardinals-painted.jpg?v=1",
+    "price_cents": 1500
+  },
+  {
+    "id": "beespoke-santas-overalls",
+    "page": "beespoke-laser",
+    "name": "Santa's Overalls",
+    "desc": "A tiny pair of overalls on a wooden hanger, with button straps, a stitched bib pocket, and cuffed legs. Paint them Santa red and hang them on the door like they came straight from his wardrobe.",
+    "image": "/img/products/laser/santas-overalls-painted.jpg?v=1",
+    "price_cents": 2000
+  },
+  {
+    "id": "beespoke-rockin-around-guitar",
+    "page": "beespoke-laser",
+    "name": "Rockin' Around Guitar Ornament",
+    "desc": "An acoustic guitar ornament with \"Rockin' Around the Christmas Tree\" engraved on the body. Made for the music lover's tree.",
+    "image": "/img/products/laser/rockin-around-guitar-painted.jpg?v=1",
+    "price_cents": 800
+  },
+  {
+    "id": "beespoke-christmas-baking-tray",
+    "page": "beespoke-laser",
+    "name": "Christmas Baking Tiered Tray Set",
+    "desc": "A full tiered-tray set: a gingerbread couple, a \"Christmas Cookies\" jar, a mixing bowl with a whisk, a gingerbread house, stars, and a \"Baking Spirits Bright\" sign.",
+    "image": "/img/products/laser/christmas-baking-tray-painted.jpg?v=1",
+    "price_cents": 2500
+  },
+  {
+    "id": "beespoke-ugly-sweater-ornaments",
+    "page": "beespoke-laser",
+    "name": "Ugly Sweater Ornaments",
+    "desc": "Little sweater ornaments in nine designs, including Santa, a snowman, a penguin, a reindeer, snowflakes, and a gingerbread. Priced per ornament. Message me which designs you'd like.",
+    "image": "/img/products/laser/ugly-sweater-ornaments-painted.jpg?v=1",
+    "price_cents": 700
+  },
+  {
+    "id": "beespoke-mitten-ornaments",
+    "page": "beespoke-laser",
+    "name": "Snowflake Mitten Ornaments",
+    "desc": "Cozy cuffed mittens with a snowflake engraved on each one. Paint them in mismatched colors for the whole family. Priced per mitten.",
+    "image": "/img/products/laser/mitten-ornaments-painted.jpg?v=1",
+    "price_cents": 300
+  },
+  {
+    "id": "beespoke-stocking-ornaments",
+    "page": "beespoke-laser",
+    "name": "Stocking Ornaments",
+    "desc": "Fluffy-cuffed stocking ornaments, plain or with a layered candy cane and holly. Priced per stocking. Message me which style you'd like.",
+    "image": "/img/products/laser/stocking-ornaments-painted.jpg?v=1",
+    "price_cents": 400
+  },
+  {
+    "id": "beespoke-personalized-gingerbread",
+    "page": "beespoke-laser",
+    "name": "Personalized Gingerbread Ornaments",
+    "desc": "Gingerbread kids with a tag engraved with any name you choose. Make one for every grandbaby. Priced per ornament. Message me the names after you order.",
+    "image": "/img/products/laser/personalized-gingerbread-painted.jpg?v=1",
+    "price_cents": 500
+  },
+  {
+    "id": "beespoke-add-sparkle-ornament",
+    "page": "beespoke-laser",
+    "name": "Add Sparkle Ornament",
+    "desc": "Big, bouncy curls framing an engraved \"Be Kind, Work Hard, Add Sparkle\" and a little heart. Glitter is not optional.",
+    "image": "/img/products/laser/add-sparkle-ornament-painted.jpg?v=1",
+    "price_cents": 500
+  },
+  {
+    "id": "beespoke-boo-cat",
+    "page": "beespoke-laser",
+    "name": "BOO! Cat",
+    "desc": "A grinning cat on a stand, holding a jack-o'-lantern bucket and waving a star wand with a \"BOO!\" sign. Paint it black and add a big purple bow.",
+    "image": "/img/products/laser/boo-cat-painted.jpg?v=1",
+    "price_cents": 1500
+  },
+  {
+    "id": "beespoke-sweetheart-cat",
+    "page": "beespoke-laser",
+    "name": "Sweetheart Cat",
+    "desc": "A tall sitting cat silhouette with a curled tail and a little heart on its hip, set on a stand. It's lovely as a black cat for Halloween or any color all year.",
+    "image": "/img/products/laser/sweetheart-cat-painted.jpg?v=1",
+    "price_cents": 1500
+  },
+  {
+    "id": "beespoke-pumpkin-full-of-treats",
+    "page": "beespoke-laser",
+    "name": "Pumpkin Full of Treats",
+    "desc": "A jack-o'-lantern overflowing with lollipops, candy corn, and little ghosts that slot right into the top. Each one is a separate piece, so paint them every color in the candy bowl.",
+    "image": "/img/products/laser/pumpkin-full-of-treats-painted.jpg?v=1",
+    "price_cents": 2000
+  },
+  {
+    "id": "beespoke-got-candy-frankenstein",
+    "page": "beespoke-laser",
+    "name": "Got Candy? Frankenstein",
+    "desc": "Frankenstein's monster reaching over the edge of a crate engraved \"Got Candy?\" with his stitched-up hands. Paint him green and he's on candy duty at the door.",
+    "image": "/img/products/laser/got-candy-frankenstein-painted.jpg?v=1",
+    "price_cents": 1500
+  },
+  {
+    "id": "beespoke-highland-in-the-leaves",
+    "page": "beespoke-laser",
+    "name": "Highland in the Leaves",
+    "desc": "A shaggy Highland calf sitting in a pile of layered fall leaves on an oval stand. Rust, gold, and pumpkin orange are calling.",
+    "image": "/img/products/laser/highland-in-the-leaves-painted.jpg?v=1",
+    "price_cents": 1500
+  },
+  {
+    "id": "beespoke-harvest-blessings-tray",
+    "page": "beespoke-laser",
+    "name": "Harvest Blessings Tiered Tray Set",
+    "desc": "A complete fall tiered-tray set: a Scarecrow sign, an \"Autumn Blessings\" board, a pumpkin plaque, a pennant banner, a \"Fall Harvest Blessings\" stack, a tag, and a little scarecrow.",
+    "image": "/img/products/laser/harvest-blessings-tray-painted.jpg?v=1",
+    "price_cents": 2500
+  },
+  {
+    "id": "beespoke-silly-spectacles",
+    "page": "beespoke-laser",
+    "name": "Silly Spectacles",
+    "desc": "Wooden glasses frames in cat-eye, round, and retro styles. Paint them for party favors, photo props, or a Halloween craft table. Priced per pair.",
+    "image": "/img/products/laser/silly-spectacles-painted.jpg?v=1",
+    "price_cents": 50
+  },
+  {
+    "id": "beespoke-dolly-guitar",
+    "page": "beespoke-laser",
+    "name": "Dolly Guitar",
+    "desc": "A tall acoustic guitar engraved \"Dolly,\" with little hearts on the body. Pink, glitter, and rhinestones all welcome.",
+    "image": "/img/products/laser/dolly-guitar-painted.jpg?v=1",
+    "price_cents": 1800
+  },
+  {
+    "id": "beespoke-highland-sweethearts",
+    "page": "beespoke-laser",
+    "name": "Highland Sweethearts",
+    "desc": "Two shaggy Highland calves sitting on oval stands. He has a bow tie and bell, and she has a hair bow and a flower. Paint them cozy browns or pastel pinks.",
+    "image": "/img/products/laser/highland-sweethearts-painted.jpg?v=1",
+    "price_cents": 1500
   }
 ]

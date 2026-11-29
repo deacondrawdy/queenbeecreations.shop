@@ -139,6 +139,17 @@
     box-shadow:0 4px 14px rgba(36,27,16,.22);transition:background .15s ease,color .15s ease}
   .ph .flip:hover{background:var(--honey);color:#fff}
 
+  /* ---------- BeeSpoke: season sections ---------- */
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 8px}
+  .chips a{background:var(--ivory);border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;
+    font-weight:800;font-size:15px;color:var(--ink);transition:border-color .15s,color .15s}
+  .chips a:hover{border-color:var(--honey);color:var(--honey)}
+  .chips a span{display:inline-block;margin-left:4px;color:var(--honey);font-weight:700}
+  .season{text-align:center;margin:56px 0 26px;scroll-margin-top:110px}
+  .season h2{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(28px,3.8vw,38px);color:var(--ink);line-height:1.1}
+  .season p{color:var(--soft);font-size:16.5px;margin-top:6px}
+  .card .price small{font-family:'Nunito Sans',sans-serif;font-size:14px;font-weight:700;color:var(--soft)}
+
   .card.soon{align-items:center;justify-content:center;text-align:center;background:transparent;
     border:2px dashed rgba(194,134,26,.4);box-shadow:none;padding:40px 24px;min-height:340px}
   .card.soon:hover{transform:none;box-shadow:none;border-color:var(--honey)}
@@ -202,7 +213,277 @@
       <li><b>3</b><span><strong>Show it off.</strong> Stack the layers, glue them down, and set your one-of-a-kind piece on the mantel.</span></li>
     </ol>
 
+    <nav class="chips" aria-label="Jump to a season">
+      <a href="#christmas">Christmas &amp; Winter <span>21</span></a>
+      <a href="#fall-halloween">Fall &amp; Halloween <span>11</span></a>
+      <a href="#year-round">Year-Round Favorites <span>2</span></a>
+    </nav>
+
     <!-- Each card's data-add-to-cart id must match an entry in catalog.json (the source of truth for price). -->
+    <div class="season" id="christmas">
+      <h2 class="display">Christmas &amp; Winter</h2>
+      <p>Door rounds, ornaments, and mantel pieces for the merriest time of year.</p>
+    </div>
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/christmas-tree-farm-painted.jpg?v=1" alt="Christmas Tree Farm Round, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/christmas-tree-farm-blank.jpg?v=1" alt="Unpainted laser-cut Christmas Tree Farm Round kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Christmas Tree Farm Round</h3>
+          <p class="desc">A big red-barn round with a wreath on the hayloft door, a row of pines, scalloped trim, and layered "Christmas Tree Farm" lettering. Tie on a plaid bow and it's ready for the front door.</p>
+          <div class="row"><span class="price">$25</span><button class="buy" type="button" data-add-to-cart="beespoke-christmas-tree-farm">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/moodolph-painted.jpg?v=1" alt="Moodolph the Red Nosed Highland, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/moodolph-blank.jpg?v=1" alt="Unpainted laser-cut Moodolph the Red Nosed Highland kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Moodolph the Red Nosed Highland</h3>
+          <p class="desc">A shaggy Highland calf in reindeer antlers peeks over the bottom of a plank round, with "Moodolph the Red Nosed Highland" arched across the top. Save your brightest red for that nose.</p>
+          <div class="row"><span class="price">$18</span><button class="buy" type="button" data-add-to-cart="beespoke-moodolph">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/snowflakes-on-my-nose-painted.jpg?v=1" alt="Snowflakes on My Nose, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/snowflakes-on-my-nose-blank.jpg?v=1" alt="Unpainted laser-cut Snowflakes on My Nose kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Snowflakes on My Nose</h3>
+          <p class="desc">A spectacled snowman in a towering top hat that reads "Snowflakes that tickle the tip of my nose," with a carrot nose and a snowflake on the brim. Paint it classic or go all-out plaid.</p>
+          <div class="row"><span class="price">$20</span><button class="buy" type="button" data-add-to-cart="beespoke-snowflakes-on-my-nose">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/santa-tracker-painted.jpg?v=1" alt="Santa Tracker Round, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/santa-tracker-blank.jpg?v=1" alt="Unpainted laser-cut Santa Tracker Round kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Santa Tracker Round</h3>
+          <p class="desc">A wide-eyed reindeer tangled up in a string of Christmas lights, with "Santa Tracker" lettering up top and a scannable QR code engraved right on his nose.</p>
+          <div class="row"><span class="price">$15</span><button class="buy" type="button" data-add-to-cart="beespoke-santa-tracker">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/cardinal-snowman-painted.jpg?v=1" alt="Cardinal Snowman, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/cardinal-snowman-blank.jpg?v=1" alt="Unpainted laser-cut Cardinal Snowman kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Cardinal Snowman</h3>
+          <p class="desc">A chunky standing snowman with a tall top hat, two cardinals perched on the brim, a sprig of greenery, and button eyes. Plaid scarf and red birds optional, but highly encouraged.</p>
+          <div class="row"><span class="price">$18</span><button class="buy" type="button" data-add-to-cart="beespoke-cardinal-snowman">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/candy-forest-trees-painted.jpg?v=1" alt="Candy Forest Tree Trio, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/candy-forest-trees-blank.jpg?v=1" alt="Unpainted laser-cut Candy Forest Tree Trio kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Candy Forest Tree Trio</h3>
+          <p class="desc">Three tall tabletop trees, each topped with a peppermint swirl and carved with gingerbread men, lattice, hearts, and dots. Sold as a set of three in graduated heights.</p>
+          <div class="row"><span class="price">$32 <small>set</small></span><button class="buy" type="button" data-add-to-cart="beespoke-candy-forest-trees">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/baking-spirits-bright-painted.jpg?v=1" alt="Baking Spirits Bright Mrs. Claus, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/baking-spirits-bright-blank.jpg?v=1" alt="Unpainted laser-cut Baking Spirits Bright Mrs. Claus kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Baking Spirits Bright Mrs. Claus</h3>
+          <p class="desc">Mrs. Claus in her round glasses and bun, holding a "Baking Spirits Bright" sign and a tray of fresh cookies. A sweet one for the kitchen windowsill.</p>
+          <div class="row"><span class="price">$15</span><button class="buy" type="button" data-add-to-cart="beespoke-baking-spirits-bright">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/cookie-baker-gingerbread-painted.jpg?v=1" alt="Cookie Baker Gingerbread, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/cookie-baker-gingerbread-blank.jpg?v=1" alt="Unpainted laser-cut Cookie Baker Gingerbread kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Cookie Baker Gingerbread</h3>
+          <p class="desc">A gingerbread baker in a puffy chef's hat peeks over a rolling-pin sign engraved "Cookies," with his mitts resting on the handles. It's made for the kitchen counter.</p>
+          <div class="row"><span class="price">$15</span><button class="buy" type="button" data-add-to-cart="beespoke-cookie-baker-gingerbread">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/gingerbread-sweethearts-painted.jpg?v=1" alt="Gingerbread Sweethearts, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/gingerbread-sweethearts-blank.jpg?v=1" alt="Unpainted laser-cut Gingerbread Sweethearts kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Gingerbread Sweethearts</h3>
+          <p class="desc">A standing gingerbread pair, one holding a heart cookie and one with a peppermint lollipop, both in bow ties and icing trim. Sold as a set of two on stands.</p>
+          <div class="row"><span class="price">$15 <small>set</small></span><button class="buy" type="button" data-add-to-cart="beespoke-gingerbread-sweethearts">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/gingerbread-painted.jpg?v=1" alt="Painted wooden gingerbread man with heart eyes, buttons and icing trim" loading="lazy" />
+          <img class="blank" src="/img/products/laser/gingerbread-blank.jpg?v=1" alt="Unpainted laser-cut gingerbread man kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Gingerbread Kisses</h3>
+          <p class="desc">A plump gingerbread man with heart eyes, three little buttons, squiggly icing trim, and an engraved "Gingerbread Kisses" tag. He just needs his frosting and a speckle of spice.</p>
+          <div class="row"><span class="price">$18</span><button class="buy" type="button" data-add-to-cart="beespoke-gingerbread-kisses">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/baby-its-cold-outside-painted.jpg?v=1" alt="Baby It&#x27;s Cold Outside Trio, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/baby-its-cold-outside-blank.jpg?v=1" alt="Unpainted laser-cut Baby It&#x27;s Cold Outside Trio kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Baby It&#x27;s Cold Outside Trio</h3>
+          <p class="desc">Three stacked snowmen in a top hat, a scarf, and a bow, filled with lacy snowflakes and "Baby It's Cold Outside" script. Sold as a set of three on stands.</p>
+          <div class="row"><span class="price">$25 <small>set</small></span><button class="buy" type="button" data-add-to-cart="beespoke-baby-its-cold-outside">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/sweet-treat-pops-painted.jpg?v=1" alt="Sweet Treat Pops, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/sweet-treat-pops-blank.jpg?v=1" alt="Unpainted laser-cut Sweet Treat Pops kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Sweet Treat Pops</h3>
+          <p class="desc">A trio of lollipop-style pops: a snowman, Santa, and a peppermint swirl, each tied with a layered bow. Sold as a set of three.</p>
+          <div class="row"><span class="price">$15 <small>set</small></span><button class="buy" type="button" data-add-to-cart="beespoke-sweet-treat-pops">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/believe-cardinals-painted.jpg?v=1" alt="Believe with Cardinals, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/believe-cardinals-blank.jpg?v=1" alt="Unpainted laser-cut Believe with Cardinals kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Believe with Cardinals</h3>
+          <p class="desc">A swirly freestanding "Believe" with two cardinals perched on the letters and snowflakes tucked in between, set on its own base for the mantel.</p>
+          <div class="row"><span class="price">$15</span><button class="buy" type="button" data-add-to-cart="beespoke-believe-cardinals">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/santas-overalls-painted.jpg?v=1" alt="Santa&#x27;s Overalls, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/santas-overalls-blank.jpg?v=1" alt="Unpainted laser-cut Santa&#x27;s Overalls kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Santa&#x27;s Overalls</h3>
+          <p class="desc">A tiny pair of overalls on a wooden hanger, with button straps, a stitched bib pocket, and cuffed legs. Paint them Santa red and hang them on the door like they came straight from his wardrobe.</p>
+          <div class="row"><span class="price">$20</span><button class="buy" type="button" data-add-to-cart="beespoke-santas-overalls">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/rockin-around-guitar-painted.jpg?v=1" alt="Rockin&#x27; Around Guitar Ornament, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/rockin-around-guitar-blank.jpg?v=1" alt="Unpainted laser-cut Rockin&#x27; Around Guitar Ornament kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Rockin&#x27; Around Guitar Ornament</h3>
+          <p class="desc">An acoustic guitar ornament with "Rockin' Around the Christmas Tree" engraved on the body. Made for the music lover's tree.</p>
+          <div class="row"><span class="price">$8</span><button class="buy" type="button" data-add-to-cart="beespoke-rockin-around-guitar">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/christmas-baking-tray-painted.jpg?v=1" alt="Christmas Baking Tiered Tray Set, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/christmas-baking-tray-blank.jpg?v=1" alt="Unpainted laser-cut Christmas Baking Tiered Tray Set kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Christmas Baking Tiered Tray Set</h3>
+          <p class="desc">A full tiered-tray set: a gingerbread couple, a "Christmas Cookies" jar, a mixing bowl with a whisk, a gingerbread house, stars, and a "Baking Spirits Bright" sign.</p>
+          <div class="row"><span class="price">$25 <small>set</small></span><button class="buy" type="button" data-add-to-cart="beespoke-christmas-baking-tray">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/ugly-sweater-ornaments-painted.jpg?v=1" alt="Ugly Sweater Ornaments, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/ugly-sweater-ornaments-blank.jpg?v=1" alt="Unpainted laser-cut Ugly Sweater Ornaments kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Ugly Sweater Ornaments</h3>
+          <p class="desc">Little sweater ornaments in nine designs, including Santa, a snowman, a penguin, a reindeer, snowflakes, and a gingerbread. Priced per ornament. Message me which designs you'd like.</p>
+          <div class="row"><span class="price">$7 <small>each</small></span><button class="buy" type="button" data-add-to-cart="beespoke-ugly-sweater-ornaments">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/mitten-ornaments-painted.jpg?v=1" alt="Snowflake Mitten Ornaments, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/mitten-ornaments-blank.jpg?v=1" alt="Unpainted laser-cut Snowflake Mitten Ornaments kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Snowflake Mitten Ornaments</h3>
+          <p class="desc">Cozy cuffed mittens with a snowflake engraved on each one. Paint them in mismatched colors for the whole family. Priced per mitten.</p>
+          <div class="row"><span class="price">$3 <small>each</small></span><button class="buy" type="button" data-add-to-cart="beespoke-mitten-ornaments">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/stocking-ornaments-painted.jpg?v=1" alt="Stocking Ornaments, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/stocking-ornaments-blank.jpg?v=1" alt="Unpainted laser-cut Stocking Ornaments kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Stocking Ornaments</h3>
+          <p class="desc">Fluffy-cuffed stocking ornaments, plain or with a layered candy cane and holly. Priced per stocking. Message me which style you'd like.</p>
+          <div class="row"><span class="price">$4 <small>each</small></span><button class="buy" type="button" data-add-to-cart="beespoke-stocking-ornaments">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/personalized-gingerbread-painted.jpg?v=1" alt="Personalized Gingerbread Ornaments, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/personalized-gingerbread-blank.jpg?v=1" alt="Unpainted laser-cut Personalized Gingerbread Ornaments kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Personalized Gingerbread Ornaments</h3>
+          <p class="desc">Gingerbread kids with a tag engraved with any name you choose. Make one for every grandbaby. Priced per ornament. Message me the names after you order.</p>
+          <div class="row"><span class="price">$5 <small>each</small></span><button class="buy" type="button" data-add-to-cart="beespoke-personalized-gingerbread">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/add-sparkle-ornament-painted.jpg?v=1" alt="Add Sparkle Ornament, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/add-sparkle-ornament-blank.jpg?v=1" alt="Unpainted laser-cut Add Sparkle Ornament kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Add Sparkle Ornament</h3>
+          <p class="desc">Big, bouncy curls framing an engraved "Be Kind, Work Hard, Add Sparkle" and a little heart. Glitter is not optional.</p>
+          <div class="row"><span class="price">$5</span><button class="buy" type="button" data-add-to-cart="beespoke-add-sparkle-ornament">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="season" id="fall-halloween">
+      <h2 class="display">Fall &amp; Halloween</h2>
+      <p>Witches, black cats, pumpkins, and harvest pieces for spooky season and beyond.</p>
+    </div>
     <div class="grid">
 
       <article class="card reveal">
@@ -255,13 +536,117 @@
 
       <article class="card reveal">
         <div class="ph"><span class="kit">DIY Paint Kit</span>
-          <img src="/img/products/laser/gingerbread-painted.jpg?v=1" alt="Painted wooden gingerbread man with heart eyes, buttons and icing trim" loading="lazy" />
-          <img class="blank" src="/img/products/laser/gingerbread-blank.jpg?v=1" alt="Unpainted laser-cut gingerbread man kit as it ships" loading="lazy" />
+          <img src="/img/products/laser/boo-cat-painted.jpg?v=1" alt="BOO! Cat, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/boo-cat-blank.jpg?v=1" alt="Unpainted laser-cut BOO! Cat kit as it ships" loading="lazy" />
           <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
         <div class="body">
-          <h3>Gingerbread Kisses</h3>
-          <p class="desc">A plump gingerbread man with heart eyes, three little buttons, squiggly icing trim, and an engraved "Gingerbread Kisses" tag. He just needs his frosting and a speckle of spice.</p>
-          <div class="row"><span class="price">$18</span><button class="buy" type="button" data-add-to-cart="beespoke-gingerbread-kisses">Add to Cart &#9656;</button></div>
+          <h3>BOO! Cat</h3>
+          <p class="desc">A grinning cat on a stand, holding a jack-o'-lantern bucket and waving a star wand with a "BOO!" sign. Paint it black and add a big purple bow.</p>
+          <div class="row"><span class="price">$15</span><button class="buy" type="button" data-add-to-cart="beespoke-boo-cat">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/sweetheart-cat-painted.jpg?v=1" alt="Sweetheart Cat, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/sweetheart-cat-blank.jpg?v=1" alt="Unpainted laser-cut Sweetheart Cat kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Sweetheart Cat</h3>
+          <p class="desc">A tall sitting cat silhouette with a curled tail and a little heart on its hip, set on a stand. It's lovely as a black cat for Halloween or any color all year.</p>
+          <div class="row"><span class="price">$15</span><button class="buy" type="button" data-add-to-cart="beespoke-sweetheart-cat">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/pumpkin-full-of-treats-painted.jpg?v=1" alt="Pumpkin Full of Treats, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/pumpkin-full-of-treats-blank.jpg?v=1" alt="Unpainted laser-cut Pumpkin Full of Treats kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Pumpkin Full of Treats</h3>
+          <p class="desc">A jack-o'-lantern overflowing with lollipops, candy corn, and little ghosts that slot right into the top. Each one is a separate piece, so paint them every color in the candy bowl.</p>
+          <div class="row"><span class="price">$20</span><button class="buy" type="button" data-add-to-cart="beespoke-pumpkin-full-of-treats">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/got-candy-frankenstein-painted.jpg?v=1" alt="Got Candy? Frankenstein, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/got-candy-frankenstein-blank.jpg?v=1" alt="Unpainted laser-cut Got Candy? Frankenstein kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Got Candy? Frankenstein</h3>
+          <p class="desc">Frankenstein's monster reaching over the edge of a crate engraved "Got Candy?" with his stitched-up hands. Paint him green and he's on candy duty at the door.</p>
+          <div class="row"><span class="price">$15</span><button class="buy" type="button" data-add-to-cart="beespoke-got-candy-frankenstein">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/highland-in-the-leaves-painted.jpg?v=1" alt="Highland in the Leaves, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/highland-in-the-leaves-blank.jpg?v=1" alt="Unpainted laser-cut Highland in the Leaves kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Highland in the Leaves</h3>
+          <p class="desc">A shaggy Highland calf sitting in a pile of layered fall leaves on an oval stand. Rust, gold, and pumpkin orange are calling.</p>
+          <div class="row"><span class="price">$15</span><button class="buy" type="button" data-add-to-cart="beespoke-highland-in-the-leaves">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/harvest-blessings-tray-painted.jpg?v=1" alt="Harvest Blessings Tiered Tray Set, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/harvest-blessings-tray-blank.jpg?v=1" alt="Unpainted laser-cut Harvest Blessings Tiered Tray Set kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Harvest Blessings Tiered Tray Set</h3>
+          <p class="desc">A complete fall tiered-tray set: a Scarecrow sign, an "Autumn Blessings" board, a pumpkin plaque, a pennant banner, a "Fall Harvest Blessings" stack, a tag, and a little scarecrow.</p>
+          <div class="row"><span class="price">$25 <small>set</small></span><button class="buy" type="button" data-add-to-cart="beespoke-harvest-blessings-tray">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/silly-spectacles-painted.jpg?v=1" alt="Silly Spectacles, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/silly-spectacles-blank.jpg?v=1" alt="Unpainted laser-cut Silly Spectacles kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Silly Spectacles</h3>
+          <p class="desc">Wooden glasses frames in cat-eye, round, and retro styles. Paint them for party favors, photo props, or a Halloween craft table. Priced per pair.</p>
+          <div class="row"><span class="price">50&cent; <small>each</small></span><button class="buy" type="button" data-add-to-cart="beespoke-silly-spectacles">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="season" id="year-round">
+      <h2 class="display">Year-Round Favorites</h2>
+      <p>Pieces that stay out no matter what the calendar says.</p>
+    </div>
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/dolly-guitar-painted.jpg?v=1" alt="Dolly Guitar, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/dolly-guitar-blank.jpg?v=1" alt="Unpainted laser-cut Dolly Guitar kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Dolly Guitar</h3>
+          <p class="desc">A tall acoustic guitar engraved "Dolly," with little hearts on the body. Pink, glitter, and rhinestones all welcome.</p>
+          <div class="row"><span class="price">$18</span><button class="buy" type="button" data-add-to-cart="beespoke-dolly-guitar">Add to Cart &#9656;</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="ph"><span class="kit">DIY Paint Kit</span>
+          <img src="/img/products/laser/highland-sweethearts-painted.jpg?v=1" alt="Highland Sweethearts, painted" loading="lazy" />
+          <img class="blank" src="/img/products/laser/highland-sweethearts-blank.jpg?v=1" alt="Unpainted laser-cut Highland Sweethearts kit as it ships" loading="lazy" />
+          <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
+        <div class="body">
+          <h3>Highland Sweethearts</h3>
+          <p class="desc">Two shaggy Highland calves sitting on oval stands. He has a bow tie and bell, and she has a hair bow and a flower. Paint them cozy browns or pastel pinks.</p>
+          <div class="row"><span class="price">$15</span><button class="buy" type="button" data-add-to-cart="beespoke-highland-sweethearts">Add to Cart &#9656;</button></div>
         </div>
       </article>
 
