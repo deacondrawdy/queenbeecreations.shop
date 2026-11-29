@@ -130,6 +130,13 @@
     display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:17px}
   .steps strong{color:var(--ink)}
   .products .card .ph{aspect-ratio:1/1}
+  .ph .alt{position:absolute;inset:0;opacity:0;transition:opacity .35s ease}
+  .ph.show-alt .alt{opacity:1}
+  .ph .altflip{position:absolute;bottom:12px;left:12px;z-index:2;cursor:pointer;border:none;font:inherit;
+    font-size:13px;font-weight:800;background:rgba(255,253,248,.94);color:var(--ink);padding:8px 14px;border-radius:999px;
+    box-shadow:0 4px 14px rgba(36,27,16,.22);transition:background .15s ease,color .15s ease}
+  .ph .altflip:hover{background:var(--honey);color:#fff}
+  .ph.show-blank .altflip{display:none}
   .ph .blank{position:absolute;inset:0;opacity:0;transition:opacity .35s ease}
   .ph.show-blank .blank{opacity:1}
   .ph .kit{position:absolute;top:12px;left:12px;z-index:2;background:var(--ink);color:var(--honey-soft);
@@ -252,12 +259,14 @@
 
       <article class="card reveal">
         <div class="ph"><span class="kit">DIY Paint Kit</span>
-          <img src="/img/products/laser/snowflakes-on-my-nose-painted.jpg?v=1" alt="Snowflakes on My Nose, painted" loading="lazy" />
+          <img src="/img/products/laser/snowflakes-on-my-nose-painted.jpg?v=2" alt="Snowflakes on My Nose, painted with a clean finish" loading="lazy" />
+          <img class="alt" src="/img/products/laser/snowflakes-on-my-nose-distressed.jpg?v=1" alt="Snowflakes on My Nose, painted with a distressed finish" loading="lazy" />
           <img class="blank" src="/img/products/laser/snowflakes-on-my-nose-blank.jpg?v=1" alt="Unpainted laser-cut Snowflakes on My Nose kit as it ships" loading="lazy" />
+          <button class="altflip" type="button" aria-pressed="false">See it distressed</button>
           <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
         <div class="body">
           <h3>Snowflakes on My Nose</h3>
-          <p class="desc">A spectacled snowman in a towering top hat that reads "Snowflakes that tickle the tip of my nose," with a carrot nose and a snowflake on the brim. Paint it classic or go all-out plaid.</p>
+          <p class="desc">A spectacled snowman in a towering top hat that reads "Snowflakes that tickle the tip of my nose," with a carrot nose and a snowflake on the brim. Shown two ways: crisp and clean, or sanded back for a distressed farmhouse look.</p>
           <div class="row"><span class="price">$20</span><button class="buy" type="button" data-add-to-cart="beespoke-snowflakes-on-my-nose">Add to Cart &#9656;</button></div>
         </div>
       </article>
@@ -645,8 +654,8 @@
           <button class="flip" type="button" aria-pressed="false">See the blank kit</button></div>
         <div class="body">
           <h3>Highland Sweethearts</h3>
-          <p class="desc">Two shaggy Highland calves sitting on oval stands. He has a bow tie and bell, and she has a hair bow and a flower. Paint them cozy browns or pastel pinks.</p>
-          <div class="row"><span class="price">$15</span><button class="buy" type="button" data-add-to-cart="beespoke-highland-sweethearts">Add to Cart &#9656;</button></div>
+          <p class="desc">A pair of shaggy Highland calves sitting on oval stands. He has a bow tie and bell, and she has a hair bow and a flower. Sold as a set of two. Paint them cozy browns or pastel pinks.</p>
+          <div class="row"><span class="price">$15 <small>set</small></span><button class="buy" type="button" data-add-to-cart="beespoke-highland-sweethearts">Add to Cart &#9656;</button></div>
         </div>
       </article>
 
@@ -693,6 +702,11 @@
     const on=b.parentElement.classList.toggle('show-blank');
     b.setAttribute('aria-pressed',on);
     b.textContent=on?'See it painted':'See the blank kit';
+  }));
+  document.querySelectorAll('.ph .altflip').forEach(b=>b.addEventListener('click',()=>{
+    const on=b.parentElement.classList.toggle('show-alt');
+    b.setAttribute('aria-pressed',on);
+    b.textContent=on?'See it clean':'See it distressed';
   }));
 </script>
 <script src="/cart.js" defer></script>

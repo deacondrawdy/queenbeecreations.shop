@@ -12,7 +12,7 @@ import CATALOG from './public/catalog.json';
 const SHIPPING_CENTS = 895;
 const SHIPPING_LABEL = 'Standard shipping';
 
-const MAX_QTY_PER_ITEM = 10;
+const MAX_QTY_PER_ITEM = 25;
 const MAX_LINE_ITEMS = 20;
 
 const BY_ID = new Map(CATALOG.map((p) => [p.id, p]));

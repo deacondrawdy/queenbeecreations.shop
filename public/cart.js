@@ -27,7 +27,7 @@
       return raw
         .filter(function (i) { return i && typeof i.id === 'string'; })
         .map(function (i) {
-          return { id: i.id, qty: Math.min(10, Math.max(1, parseInt(i.qty, 10) || 1)) };
+          return { id: i.id, qty: Math.min(25, Math.max(1, parseInt(i.qty, 10) || 1)) };
         });
     } catch (e) {
       return [];
@@ -49,7 +49,7 @@
     var items = load();
     var found = items.filter(function (i) { return i.id === id; })[0];
     if (found) {
-      if (found.qty >= 10) return;
+      if (found.qty >= 25) return;
       found.qty += 1;
     } else {
       items.push({ id: id, qty: 1 });
