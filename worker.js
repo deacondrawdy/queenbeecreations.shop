@@ -6,15 +6,86 @@
 //   GET  /api/stock     list of sold one-of-a-kind product ids
 //   POST /api/confirm   mark a paid session's one-of-a-kind pieces as sold
 //   POST /api/founder   check a Founder discount code
+//   POST /api/shipping  quote shipping for a cart to a ZIP code
 //
 // SECURITY: the browser sends product IDs and quantities only. Prices come from
 // catalog.json on this side of the wire. Never trust a price from the client.
 
 import CATALOG from './public/catalog.json';
 
-// Flat shipping, charged once per order. Change this one number to reprice.
-const SHIPPING_CENTS = 895;
-const SHIPPING_LABEL = 'Standard shipping';
+// ---------------- shipping ----------------
+// With a SHIPPO_API_KEY secret set, shipping is live USPS/UPS rates quoted by
+// Shippo to the customer's ZIP. Without one (or if Shippo is down), it falls
+// back to this flat rate so checkout never breaks.
+const FLAT_SHIPPING_CENTS = 895;
+const FLAT_SHIPPING_LABEL = 'Standard shipping';
+
+const SHIP_FROM = { name: 'Queen Bee Creations', city: 'Tucson', state: 'AZ', zip: '85736', country: 'US' };
+const CARRIERS = ['USPS', 'UPS'];
+const MAX_RATE_OPTIONS = 3;
+const HANDLING_CENTS = 0; // added to every live rate (box, tape, fill), if wanted
+const PACKING_OZ = 8; // box + padding weight per order
+
+// Per-product size comes from catalog.json "ship": {"oz": 20, "in": [10, 8, 6]}.
+// These defaults are ESTIMATES used until real weights are filled in.
+const DEFAULT_PARCEL = {
+  'beespoke-laser': { oz: 12, in: [12, 12, 3] },
+  default: { oz: 32, in: [12, 10, 8] },
+};
+const parcelOf = (p) => p.ship || DEFAULT_PARCEL[p.page] || DEFAULT_PARCEL.default;
+
+// Everything goes in one box: as long and wide as the biggest item, and tall
+// enough to hold the combined volume (with 20% slack for padding).
+function buildParcel(lines) {
+  let oz = PACKING_OZ, vol = 0, L = 0, W = 0;
+  for (const { product, qty } of lines) {
+    const p = parcelOf(product);
+    const [l, w, h] = [...p.in].sort((a, b) => b - a);
+    oz += p.oz * qty;
+    vol += l * w * h * qty;
+    L = Math.max(L, l);
+    W = Math.max(W, w);
+  }
+  const H = Math.max(1, Math.ceil((vol * 1.2) / (L * W)));
+  return {
+    length: String(L), width: String(W), height: String(H), distance_unit: 'in',
+    weight: String(oz), mass_unit: 'oz',
+  };
+}
+
+const isZip = (z) => typeof z === 'string' && /^\d{5}$/.test(z);
+
+// Returns up to MAX_RATE_OPTIONS cheapest rates: [{ cents, label, days }].
+async function quoteShipping(env, lines, zip) {
+  const res = await fetch('https://api.goshippo.com/shipments/', {
+    method: 'POST',
+    headers: { Authorization: `ShippoToken ${env.SHIPPO_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      address_from: SHIP_FROM,
+      address_to: { zip, country: 'US' },
+      parcels: [buildParcel(lines)],
+      async: false,
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`Shippo ${res.status}: ${JSON.stringify(data).slice(0, 300)}`);
+
+  const seen = new Set();
+  const rates = (data.rates || [])
+    .filter((r) => r.currency === 'USD' && CARRIERS.includes(r.provider))
+    .map((r) => ({
+      cents: Math.round(parseFloat(r.amount) * 100) + HANDLING_CENTS,
+      label: `${r.provider} ${r.servicelevel?.name || ''}`.trim(),
+      days: Number.isInteger(r.estimated_days) ? r.estimated_days : null,
+    }))
+    .sort((a, b) => a.cents - b.cents)
+    .filter((r) => r.cents > 0 && !seen.has(r.label) && seen.add(r.label))
+    .slice(0, MAX_RATE_OPTIONS);
+  if (!rates.length) throw new Error('Shippo returned no usable rates');
+  return rates;
+}
+
+const flatRate = () => [{ cents: FLAT_SHIPPING_CENTS, label: FLAT_SHIPPING_LABEL, days: null }];
 
 const MAX_QTY_PER_ITEM = 25;
 const MAX_LINE_ITEMS = 20;
@@ -36,6 +107,33 @@ async function soldIds(env) {
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
   return ids;
+}
+
+// Validates a cart from the browser against the catalog and stock.
+async function readCart(env, cart) {
+  if (!Array.isArray(cart) || cart.length === 0) return { error: 'Your cart is empty.' };
+  if (cart.length > MAX_LINE_ITEMS) return { error: 'Too many items in one order.' };
+  const lines = [];
+  for (const entry of cart) {
+    const product = BY_ID.get(entry?.id);
+    if (!product) return { error: 'That item is no longer available.' };
+    if (product.price_cents === null) {
+      return { error: `"${product.name}" is not priced for online checkout yet.` };
+    }
+    const qty = Math.floor(Number(entry.qty));
+    const maxQty = isOneOff(product) ? 1 : MAX_QTY_PER_ITEM;
+    if (!Number.isFinite(qty) || qty < 1 || qty > maxQty) {
+      return { error: `Invalid quantity for "${product.name}".` };
+    }
+    if (isOneOff(product) && (await env.STOCK.get(soldKey(product.id)))) {
+      return {
+        error: `Sorry, "${product.name}" just sold. Remove it from your cart, or message me about a custom one.`,
+        status: 409,
+      };
+    }
+    lines.push({ product, qty });
+  }
+  return { lines };
 }
 
 // Founders discount. Codes live in the STOCK KV namespace as
@@ -157,6 +255,26 @@ export default {
       return f ? json({ valid: true, code: f.code }) : json({ valid: false }, 404);
     }
 
+    if (url.pathname === '/api/shipping' && request.method === 'POST') {
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return json({ error: 'Malformed request.' }, 400);
+      }
+      if (!env.SHIPPO_API_KEY) return json({ mode: 'flat', options: flatRate() });
+      if (!body.zip) return json({ mode: 'live' });
+      if (!isZip(body.zip)) return json({ mode: 'live', error: 'Enter a 5-digit ZIP code.' }, 400);
+      const { lines, error, status } = await readCart(env, body.items);
+      if (error) return json({ mode: 'live', error }, status || 400);
+      try {
+        return json({ mode: 'live', zip: body.zip, options: await quoteShipping(env, lines, body.zip) });
+      } catch (err) {
+        console.error('Shipping quote failed', err);
+        return json({ mode: 'live', zip: body.zip, options: flatRate(), fallback: true });
+      }
+    }
+
     if (url.pathname !== '/api/checkout') {
       return json({ error: 'Not found' }, 404);
     }
@@ -168,11 +286,12 @@ export default {
       return json({ error: 'Checkout is not configured yet.' }, 503);
     }
 
-    let cart, founderCode;
+    let cart, founderCode, shipZip;
     try {
       const body = await request.json();
       cart = body.items;
       founderCode = body.founder_code;
+      shipZip = body.zip;
     } catch {
       return json({ error: 'Malformed request.' }, 400);
     }
@@ -184,41 +303,27 @@ export default {
         return json({ error: "That Founder code isn't valid. Remove it or check the spelling." }, 400);
       }
     }
-    if (!Array.isArray(cart) || cart.length === 0) {
-      return json({ error: 'Your cart is empty.' }, 400);
-    }
-    if (cart.length > MAX_LINE_ITEMS) {
-      return json({ error: 'Too many items in one order.' }, 400);
+    const checked = await readCart(env, cart);
+    if (checked.error) return json({ error: checked.error }, checked.status || 400);
+
+    // Shipping: re-quote here rather than trusting anything the browser sent.
+    let shipRates = flatRate();
+    if (env.SHIPPO_API_KEY) {
+      if (!isZip(shipZip)) {
+        return json({ error: 'Enter your 5-digit shipping ZIP code in the cart first.' }, 400);
+      }
+      try {
+        shipRates = await quoteShipping(env, checked.lines, shipZip);
+      } catch (err) {
+        console.error('Shipping quote failed at checkout, using flat rate', err);
+      }
     }
 
     const origin = url.origin;
     const line_items = [];
     let subtotal = 0;
 
-    for (const entry of cart) {
-      const product = BY_ID.get(entry?.id);
-      if (!product) {
-        return json({ error: 'That item is no longer available.' }, 400);
-      }
-      if (product.price_cents === null) {
-        return json(
-          { error: `"${product.name}" is not priced for online checkout yet.` },
-          400
-        );
-      }
-
-      const qty = Math.floor(Number(entry.qty));
-      const maxQty = isOneOff(product) ? 1 : MAX_QTY_PER_ITEM;
-      if (!Number.isFinite(qty) || qty < 1 || qty > maxQty) {
-        return json({ error: `Invalid quantity for "${product.name}".` }, 400);
-      }
-      if (isOneOff(product) && (await env.STOCK.get(soldKey(product.id)))) {
-        return json(
-          { error: `Sorry, "${product.name}" just sold. Remove it from your cart, or message me about a custom one.` },
-          409
-        );
-      }
-
+    for (const { product, qty } of checked.lines) {
       subtotal += product.price_cents * qty;
       line_items.push({
         quantity: qty,
@@ -242,16 +347,28 @@ export default {
       success_url: `${origin}/success.html?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/cancel.html`,
       shipping_address_collection: { allowed_countries: { 0: 'US' } },
-      shipping_options: {
-        0: {
-          shipping_rate_data: {
-            type: 'fixed_amount',
-            display_name: SHIPPING_LABEL,
-            fixed_amount: { amount: SHIPPING_CENTS, currency: 'usd' },
+      shipping_options: Object.fromEntries(
+        shipRates.map((r, i) => [
+          i,
+          {
+            shipping_rate_data: {
+              type: 'fixed_amount',
+              display_name: r.label,
+              fixed_amount: { amount: r.cents, currency: 'usd' },
+              delivery_estimate: r.days
+                ? {
+                    minimum: { unit: 'business_day', value: r.days },
+                    maximum: { unit: 'business_day', value: r.days + 2 },
+                  }
+                : undefined,
+            },
           },
-        },
-      },
+        ])
+      ),
       phone_number_collection: { enabled: true },
+      // Rates were quoted to this ZIP. If the address typed at Stripe has a
+      // different ZIP, compare the two before buying the label.
+      metadata: env.SHIPPO_API_KEY ? { quoted_ship_zip: shipZip } : {},
     };
 
     if (founder) {
@@ -262,7 +379,7 @@ export default {
         console.error('Founder coupon error', err);
         return json({ error: 'Could not apply the Founder discount. Please try again.' }, 502);
       }
-      payload.metadata = { founder_code: founder.code, founder: founder.who, founder_pct: pct };
+      Object.assign(payload.metadata, { founder_code: founder.code, founder: founder.who, founder_pct: pct });
     }
 
     let res;

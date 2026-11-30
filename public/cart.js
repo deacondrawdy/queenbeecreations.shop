@@ -11,8 +11,14 @@
   'use strict';
 
   var KEY = 'qbc.cart.v1';
-  // Must match SHIPPING_CENTS in worker.js.
-  var SHIPPING_CENTS = 895;
+  var ZIP_KEY = 'qbc.zip.v1';
+
+  // Shipping comes from /api/shipping: either a flat rate, or live USPS/UPS
+  // rates for the ZIP entered here. Display only; worker.js re-quotes at checkout.
+  // ship.sig records which cart+ZIP the current quote is for.
+  var ship = { mode: null, options: null, error: '', sig: null, fallback: false };
+  function getZip() { try { return localStorage.getItem(ZIP_KEY) || ''; } catch (e) { return ''; } }
+  function setZip(z) { try { z ? localStorage.setItem(ZIP_KEY, z) : localStorage.removeItem(ZIP_KEY); } catch (e) {} }
 
   var EMAIL = 'queendebeecreations@gmail.com';
   var FOUNDER_KEY = 'qbc.founder.v1';
@@ -156,6 +162,7 @@
     '.qbc-fmsg{margin:-6px 0 12px;font-size:12.5px;color:#8A2B2B}',
     '.qbc-line.disc{color:#2E6B34;font-weight:700}',
     '.qbc-line.disc button{background:none;border:none;color:#6E5C44;cursor:pointer;font-size:12px;text-decoration:underline;padding:0 0 0 6px;font-family:inherit}',
+    '.qbc-line button.qbc-zchg{background:none;border:none;color:#6E5C44;cursor:pointer;font-size:12px;text-decoration:underline;padding:0 0 0 6px;font-family:inherit}',
     '.qbc-hint{margin:-2px 0 8px;font-size:12.5px;color:#2E6B34}',
 
     // Add-to-cart is a <button> reusing the .buy pill styling; buttons don't
@@ -295,29 +302,108 @@
       ? '<div class="qbc-line disc"><span>Founder discount (' + pct + '%)' +
           '<button type="button" class="qbc-frm">remove</button></span><span>&minus;' + money(discount) + '</span></div>' +
         (pct < 20 ? '<p class="qbc-hint">Add ' + money(5000 - subtotal) + ' more to get 20% off.</p>' : '')
-      : '<div class="qbc-fc"><input type="text" placeholder="Founder code" aria-label="Founder code" autocomplete="off" />' +
+      : '<div class="qbc-fc qbc-founder"><input type="text" placeholder="Founder code" aria-label="Founder code" autocomplete="off" />' +
           '<button type="button" class="qbc-fapply">Apply</button></div><p class="qbc-fmsg" hidden></p>';
+
+    var zip = getZip();
+    var sig = JSON.stringify(items) + '|' + zip;
+    if (ship.sig !== sig) refreshShipping(items, zip, sig);
+
+    var quoted = ship.sig === sig && ship.options && ship.options.length;
+    var shipCents = quoted ? ship.options[0].cents : null;
+    var needZip = ship.mode === 'live' && !zip;
+    var shipHtml;
+    if (ship.mode === 'flat' && quoted) {
+      shipHtml = '<div class="qbc-line"><span>Shipping (flat)</span><span>' + money(shipCents) + '</span></div>';
+    } else if (needZip || (ship.mode === 'live' && ship.error)) {
+      shipHtml =
+        '<div class="qbc-fc qbc-zip"><input type="text" inputmode="numeric" maxlength="5" placeholder="Shipping ZIP code"' +
+          ' aria-label="Shipping ZIP code" autocomplete="postal-code" value="' + (zip || '') + '" />' +
+          '<button type="button" class="qbc-zapply">Get Rates</button></div>' +
+        (ship.error ? '<p class="qbc-fmsg">' + ship.error + '</p>' : '') +
+        '<div class="qbc-line"><span>Shipping</span><span>Enter ZIP</span></div>';
+    } else if (ship.mode === 'live' && quoted) {
+      shipHtml =
+        '<div class="qbc-line"><span>Shipping to ' + zip +
+          '<button type="button" class="qbc-zchg">change</button></span><span>' +
+          (ship.options.length > 1 && !ship.fallback ? 'from ' : '') + money(shipCents) + '</span></div>' +
+        (ship.options.length > 1 && !ship.fallback
+          ? '<p class="qbc-hint">Choose ' + ship.options.map(function (o) { return o.label; }).join(', ') +
+            ' at checkout.</p>'
+          : '');
+    } else {
+      shipHtml = '<div class="qbc-line"><span>Shipping</span><span>Calculating…</span></div>';
+    }
 
     foot.innerHTML =
       '<p class="qbc-err"></p>' +
       (code ? '' : founderHtml) +
       '<div class="qbc-line"><span>Subtotal</span><span>' + money(subtotal) + '</span></div>' +
       (code ? founderHtml : '') +
-      '<div class="qbc-line"><span>Shipping (flat)</span><span>' + money(SHIPPING_CENTS) + '</span></div>' +
-      '<div class="qbc-line tot"><span>Total</span><span>' + money(subtotal - discount + SHIPPING_CENTS) + '</span></div>' +
-      '<button class="qbc-go" type="button">Checkout &#9656;</button>' +
+      shipHtml +
+      '<div class="qbc-line tot"><span>' + (shipCents === null ? 'Total before shipping' : 'Total') +
+        '</span><span>' + money(subtotal - discount + (shipCents || 0)) + '</span></div>' +
+      '<button class="qbc-go" type="button"' + (shipCents === null ? ' disabled' : '') + '>Checkout &#9656;</button>' +
       '<p class="qbc-note">Secure payment by Stripe. Every piece is handmade to order.</p>';
 
     errBox = foot.querySelector('.qbc-err');
     foot.querySelector('.qbc-go').addEventListener('click', checkout);
     wireFounder();
+    wireZip();
+  }
+
+  function refreshShipping(items, zip, sig) {
+    ship.sig = sig;
+    ship.options = null;
+    ship.error = '';
+    fetch('/api/shipping', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: items, zip: zip || undefined }),
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (ship.sig !== sig) return; // cart changed while this was in flight
+        ship.mode = d.mode || 'flat';
+        ship.options = d.options || null;
+        ship.fallback = !!d.fallback;
+        ship.error = d.error || '';
+        render();
+      })
+      .catch(function () {
+        if (ship.sig !== sig) return;
+        ship.error = 'Could not get shipping rates. Please try again.';
+        if (!ship.mode) ship.mode = 'live';
+        render(); // shows the ZIP box with the error; Get Rates retries
+      });
+  }
+
+  function wireZip() {
+    var chg = foot.querySelector('.qbc-zchg');
+    if (chg) chg.addEventListener('click', function () { setZip(''); render(); });
+
+    var input = foot.querySelector('.qbc-zip input');
+    if (!input) return;
+    function apply() {
+      var z = input.value.replace(/\D/g, '');
+      if (z.length !== 5) {
+        ship.error = 'Enter a 5-digit ZIP code.';
+        render();
+        return;
+      }
+      setZip(z);
+      ship.sig = null; // force a fresh quote, even for the same ZIP
+      render();
+    }
+    foot.querySelector('.qbc-zapply').addEventListener('click', apply);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') apply(); });
   }
 
   function wireFounder() {
     var rm = foot.querySelector('.qbc-frm');
     if (rm) rm.addEventListener('click', function () { setFounder(''); render(); });
 
-    var input = foot.querySelector('.qbc-fc input');
+    var input = foot.querySelector('.qbc-founder input');
     if (!input) return;
     var btn = foot.querySelector('.qbc-fapply');
     var msg = foot.querySelector('.qbc-fmsg');
@@ -368,7 +454,7 @@
     fetch('/api/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items: items, founder_code: getFounder() || undefined }),
+      body: JSON.stringify({ items: items, founder_code: getFounder() || undefined, zip: getZip() || undefined }),
     })
       .then(function (r) {
         return r.json().then(function (d) { return { ok: r.ok, d: d }; });
