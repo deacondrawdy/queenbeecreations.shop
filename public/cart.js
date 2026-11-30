@@ -15,6 +15,15 @@
   var SHIPPING_CENTS = 895;
 
   var EMAIL = 'queendebeecreations@gmail.com';
+  var FOUNDER_KEY = 'qbc.founder.v1';
+
+  // Founders discount: 20% at $50+ merchandise, 15% under. Display only;
+  // worker.js verifies the code and applies the real discount in Stripe.
+  function founderPct(subtotalCents) { return subtotalCents >= 5000 ? 20 : 15; }
+  function getFounder() { try { return localStorage.getItem(FOUNDER_KEY) || ''; } catch (e) { return ''; } }
+  function setFounder(code) {
+    try { code ? localStorage.setItem(FOUNDER_KEY, code) : localStorage.removeItem(FOUNDER_KEY); } catch (e) {}
+  }
 
   var catalog = null;
   var byId = {};
@@ -138,6 +147,16 @@
     '.qbc-err{margin:0 0 12px;padding:11px 13px;border-radius:9px;background:#FBEAEA;color:#8A2B2B;',
       'font-size:13.5px;line-height:1.45;display:none}',
     '.qbc-err.on{display:block}',
+    '.qbc-fc{display:flex;gap:8px;margin:0 0 14px}',
+    '.qbc-fc input{flex:1 1 auto;min-width:0;padding:10px 13px;border:1px solid rgba(51,39,26,.25);border-radius:999px;',
+      'font:600 14px/1.2 inherit;font-family:inherit;text-transform:uppercase;background:#fff;color:#241B10}',
+    '.qbc-fc button{flex:0 0 auto;padding:10px 16px;border:1px solid #C2861A;border-radius:999px;background:none;',
+      'color:#C2861A;font:800 13.5px/1 inherit;font-family:inherit;cursor:pointer}',
+    '.qbc-fc button:hover{background:#C2861A;color:#fff}',
+    '.qbc-fmsg{margin:-6px 0 12px;font-size:12.5px;color:#8A2B2B}',
+    '.qbc-line.disc{color:#2E6B34;font-weight:700}',
+    '.qbc-line.disc button{background:none;border:none;color:#6E5C44;cursor:pointer;font-size:12px;text-decoration:underline;padding:0 0 0 6px;font-family:inherit}',
+    '.qbc-hint{margin:-2px 0 8px;font-size:12.5px;color:#2E6B34}',
 
     // Add-to-cart is a <button> reusing the .buy pill styling; buttons don't
     // inherit font-family and ship a default border.
@@ -268,16 +287,65 @@
       body.appendChild(row);
     });
 
+    var code = getFounder();
+    var pct = code ? founderPct(subtotal) : 0;
+    var discount = Math.round(subtotal * pct / 100);
+
+    var founderHtml = code
+      ? '<div class="qbc-line disc"><span>Founder discount (' + pct + '%)' +
+          '<button type="button" class="qbc-frm">remove</button></span><span>&minus;' + money(discount) + '</span></div>' +
+        (pct < 20 ? '<p class="qbc-hint">Add ' + money(5000 - subtotal) + ' more to get 20% off.</p>' : '')
+      : '<div class="qbc-fc"><input type="text" placeholder="Founder code" aria-label="Founder code" autocomplete="off" />' +
+          '<button type="button" class="qbc-fapply">Apply</button></div><p class="qbc-fmsg" hidden></p>';
+
     foot.innerHTML =
       '<p class="qbc-err"></p>' +
+      (code ? '' : founderHtml) +
       '<div class="qbc-line"><span>Subtotal</span><span>' + money(subtotal) + '</span></div>' +
+      (code ? founderHtml : '') +
       '<div class="qbc-line"><span>Shipping (flat)</span><span>' + money(SHIPPING_CENTS) + '</span></div>' +
-      '<div class="qbc-line tot"><span>Total</span><span>' + money(subtotal + SHIPPING_CENTS) + '</span></div>' +
+      '<div class="qbc-line tot"><span>Total</span><span>' + money(subtotal - discount + SHIPPING_CENTS) + '</span></div>' +
       '<button class="qbc-go" type="button">Checkout &#9656;</button>' +
       '<p class="qbc-note">Secure payment by Stripe. Every piece is handmade to order.</p>';
 
     errBox = foot.querySelector('.qbc-err');
     foot.querySelector('.qbc-go').addEventListener('click', checkout);
+    wireFounder();
+  }
+
+  function wireFounder() {
+    var rm = foot.querySelector('.qbc-frm');
+    if (rm) rm.addEventListener('click', function () { setFounder(''); render(); });
+
+    var input = foot.querySelector('.qbc-fc input');
+    if (!input) return;
+    var btn = foot.querySelector('.qbc-fapply');
+    var msg = foot.querySelector('.qbc-fmsg');
+
+    function apply() {
+      var val = input.value.trim();
+      if (!val) return;
+      btn.disabled = true;
+      btn.textContent = '…';
+      fetch('/api/founder', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: val }),
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d.valid) { setFounder(d.code); render(); return; }
+          throw new Error();
+        })
+        .catch(function () {
+          msg.textContent = "That code isn't recognized.";
+          msg.hidden = false;
+          btn.disabled = false;
+          btn.textContent = 'Apply';
+        });
+    }
+    btn.addEventListener('click', apply);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') apply(); });
   }
 
   function fail(msg) {
@@ -300,13 +368,17 @@
     fetch('/api/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items: items }),
+      body: JSON.stringify({ items: items, founder_code: getFounder() || undefined }),
     })
       .then(function (r) {
         return r.json().then(function (d) { return { ok: r.ok, d: d }; });
       })
       .then(function (res) {
-        if (!res.ok || !res.d.url) throw new Error(res.d.error || 'Checkout failed.');
+        if (!res.ok || !res.d.url) {
+          // A revoked or mistyped code: drop it so the next try goes through.
+          if (/Founder code/.test(res.d.error || '')) { setFounder(''); render(); }
+          throw new Error(res.d.error || 'Checkout failed.');
+        }
         window.location.href = res.d.url; // Stripe-hosted checkout
       })
       .catch(function (err) {

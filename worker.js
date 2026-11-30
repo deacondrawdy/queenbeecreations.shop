@@ -5,6 +5,7 @@
 //   POST /api/checkout  start a Stripe Checkout session
 //   GET  /api/stock     list of sold one-of-a-kind product ids
 //   POST /api/confirm   mark a paid session's one-of-a-kind pieces as sold
+//   POST /api/founder   check a Founder discount code
 //
 // SECURITY: the browser sends product IDs and quantities only. Prices come from
 // catalog.json on this side of the wire. Never trust a price from the client.
@@ -35,6 +36,43 @@ async function soldIds(env) {
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
   return ids;
+}
+
+// Founders discount. Codes live in the STOCK KV namespace as
+// "founder:<CODE>" = who it belongs to (kept out of the public repo).
+// Merchandise subtotal >= $50 gets 20% off, under $50 gets 15% off.
+// Shipping is never discounted. Keep in sync with founderPct() in cart.js.
+const FOUNDER_THRESHOLD_CENTS = 5000;
+const founderPct = (subtotalCents) => (subtotalCents >= FOUNDER_THRESHOLD_CENTS ? 20 : 15);
+const normCode = (c) => (typeof c === 'string' ? c.toUpperCase().replace(/[^A-Z0-9-]/g, '') : '');
+
+async function founderFor(env, code) {
+  const c = normCode(code);
+  if (!c || c.length > 40) return null;
+  const who = await env.STOCK.get(`founder:${c}`);
+  return who ? { code: c, who } : null;
+}
+
+// Stripe Checkout applies discounts through coupons. Create the two founder
+// coupons the first time they're needed instead of requiring dashboard setup.
+async function ensureCoupon(env, pct) {
+  const id = `QBC_FOUNDER_${pct}`;
+  const auth = { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` };
+  const got = await fetch(`https://api.stripe.com/v1/coupons/${id}`, { headers: auth });
+  if (got.ok) return id;
+  const made = await fetch('https://api.stripe.com/v1/coupons', {
+    method: 'POST',
+    headers: { ...auth, 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: formEncode({ id, percent_off: pct, duration: 'once', name: `Founder ${pct}% off` }).toString(),
+  });
+  if (!made.ok) {
+    const err = await made.json().catch(() => ({}));
+    // Two checkouts racing to create it is fine.
+    if (err?.error?.code !== 'resource_already_exists') {
+      throw new Error(`coupon create failed: ${err?.error?.message || made.status}`);
+    }
+  }
+  return id;
 }
 
 // Looks the session up at Stripe (never trusts the browser), and if it's paid,
@@ -108,6 +146,17 @@ export default {
       return json({ sold: result.sold });
     }
 
+    if (url.pathname === '/api/founder' && request.method === 'POST') {
+      let code;
+      try {
+        code = (await request.json()).code;
+      } catch {
+        return json({ error: 'Malformed request.' }, 400);
+      }
+      const f = await founderFor(env, code);
+      return f ? json({ valid: true, code: f.code }) : json({ valid: false }, 404);
+    }
+
     if (url.pathname !== '/api/checkout') {
       return json({ error: 'Not found' }, 404);
     }
@@ -119,11 +168,21 @@ export default {
       return json({ error: 'Checkout is not configured yet.' }, 503);
     }
 
-    let cart;
+    let cart, founderCode;
     try {
-      cart = (await request.json()).items;
+      const body = await request.json();
+      cart = body.items;
+      founderCode = body.founder_code;
     } catch {
       return json({ error: 'Malformed request.' }, 400);
+    }
+
+    let founder = null;
+    if (founderCode) {
+      founder = await founderFor(env, founderCode);
+      if (!founder) {
+        return json({ error: "That Founder code isn't valid. Remove it or check the spelling." }, 400);
+      }
     }
     if (!Array.isArray(cart) || cart.length === 0) {
       return json({ error: 'Your cart is empty.' }, 400);
@@ -134,6 +193,7 @@ export default {
 
     const origin = url.origin;
     const line_items = [];
+    let subtotal = 0;
 
     for (const entry of cart) {
       const product = BY_ID.get(entry?.id);
@@ -159,6 +219,7 @@ export default {
         );
       }
 
+      subtotal += product.price_cents * qty;
       line_items.push({
         quantity: qty,
         price_data: {
@@ -192,6 +253,17 @@ export default {
       },
       phone_number_collection: { enabled: true },
     };
+
+    if (founder) {
+      const pct = founderPct(subtotal);
+      try {
+        payload.discounts = { 0: { coupon: await ensureCoupon(env, pct) } };
+      } catch (err) {
+        console.error('Founder coupon error', err);
+        return json({ error: 'Could not apply the Founder discount. Please try again.' }, 502);
+      }
+      payload.metadata = { founder_code: founder.code, founder: founder.who, founder_pct: pct };
+    }
 
     let res;
     try {
