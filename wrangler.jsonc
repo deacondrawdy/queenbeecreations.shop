@@ -20,6 +20,12 @@
     "html_handling": "none",
     "binding": "ASSETS"
   },
+  // Sold one-of-a-kind pieces. Key "sold:<product id>" = Stripe session id.
+  // To put a piece back in stock, delete its key:
+  //   npx wrangler kv key delete --binding STOCK --remote "sold:<product id>"
+  "kv_namespaces": [
+    { "binding": "STOCK", "id": "ec768dd87c3543f6adf04b4c841e0a6c" }
+  ],
   "observability": {
     "enabled": true
   }

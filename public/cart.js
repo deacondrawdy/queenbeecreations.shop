@@ -14,9 +14,23 @@
   // Must match SHIPPING_CENTS in worker.js.
   var SHIPPING_CENTS = 895;
 
+  var EMAIL = 'queendebeecreations@gmail.com';
+
   var catalog = null;
   var byId = {};
+  var sold = {}; // product id -> true, from /api/stock
   var open = false;
+
+  // Seasonal collection pieces are one-of-a-kind (one in stock). BeeSpoke
+  // laser kits are cut to order. Keep in sync with isOneOff() in worker.js.
+  function isOneOff(p) { return p && p.page !== 'beespoke-laser'; }
+  function maxQty(id) { return isOneOff(byId[id]) ? 1 : 25; }
+
+  function customOrderHref(name) {
+    return 'mailto:' + EMAIL +
+      '?subject=' + encodeURIComponent('Custom order: ' + name) +
+      '&body=' + encodeURIComponent('Hi Debee! I saw "' + name + '" sold out. Could you make me one like it?\n\n');
+  }
 
   /* ---------------- state ---------------- */
 
@@ -49,12 +63,13 @@
     var items = load();
     var found = items.filter(function (i) { return i.id === id; })[0];
     if (found) {
-      if (found.qty >= 25) return;
+      if (found.qty >= maxQty(id)) return false;
       found.qty += 1;
     } else {
       items.push({ id: id, qty: 1 });
     }
     save(items);
+    return true;
   }
 
   function setQty(id, qty) {
@@ -127,6 +142,11 @@
     // Add-to-cart is a <button> reusing the .buy pill styling; buttons don't
     // inherit font-family and ship a default border.
     '.card button.buy{border:none;cursor:pointer;font-family:inherit;line-height:1}',
+    '.card a.buy.qbc-sold{background:#6E5C44;text-align:center;line-height:1.25}',
+    '.card a.buy.qbc-sold:hover{background:#C2861A}',
+    '.card.qbc-is-sold .ph img{filter:grayscale(.55);opacity:.8}',
+    '.card.qbc-is-sold .price{text-decoration:line-through;opacity:.6}',
+    '.qbc-qty button:disabled{opacity:.3;cursor:default;background:none}',
 
     '@media (prefers-reduced-motion:reduce){.qbc-panel,.qbc-scrim,.qbc-fab{transition:none}',
       '.qbc-fab.bump{animation:none}}',
@@ -190,6 +210,16 @@
     if (!fab) return;
 
     var items = load();
+    if (catalog) {
+      // Drop sold pieces and clamp one-of-a-kind quantities to 1.
+      var cleaned = items
+        .filter(function (i) { return byId[i.id] && !sold[i.id]; })
+        .map(function (i) { return { id: i.id, qty: Math.min(i.qty, maxQty(i.id)) }; });
+      if (JSON.stringify(cleaned) !== JSON.stringify(items)) {
+        items = cleaned;
+        try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {}
+      }
+    }
     var n = items.reduce(function (a, i) { return a + i.qty; }, 0);
 
     fab.querySelector('.n').textContent = n;
@@ -221,7 +251,9 @@
         '<div class="qbc-qty">' +
         '<button type="button" data-d="-1" aria-label="Remove one">&minus;</button>' +
         '<span>' + i.qty + '</span>' +
-        '<button type="button" data-d="1" aria-label="Add one">+</button>' +
+        '<button type="button" data-d="1" aria-label="Add one"' +
+        (i.qty >= maxQty(i.id) ? ' disabled title="One of a kind, only one available"' : '') +
+        '>+</button>' +
         '</div></div>';
 
       // textContent, not innerHTML — product names contain quotes and dashes.
@@ -293,12 +325,12 @@
       e.preventDefault();
 
       var id = btn.getAttribute('data-add-to-cart');
-      if (!byId[id]) return; // catalog not loaded yet, or unknown product
+      if (!byId[id] || sold[id]) return; // not loaded yet, unknown, or sold
 
-      add(id);
+      var added = add(id);
 
       var was = btn.innerHTML;
-      btn.textContent = 'Added ✓';
+      btn.textContent = added ? 'Added ✓' : 'In Cart ✓';
       setTimeout(function () { btn.innerHTML = was; }, 1100);
 
       // Deliberately do NOT open the drawer here. Its scrim covers the grid,
@@ -310,17 +342,42 @@
     });
   }
 
+  // Swap Add to Cart for a custom-order email link on sold pieces.
+  function markSold() {
+    Object.keys(sold).forEach(function (id) {
+      var p = byId[id];
+      if (!p) return;
+      document.querySelectorAll('[data-add-to-cart="' + id + '"]').forEach(function (btn) {
+        var a = document.createElement('a');
+        a.className = 'buy qbc-sold';
+        a.href = customOrderHref(p.name);
+        a.textContent = 'Out of Stock · Place Custom Order';
+        btn.replaceWith(a);
+        var card = a.closest('.card');
+        if (card) card.classList.add('qbc-is-sold');
+      });
+    });
+  }
+
   function start() {
     build();
     bindButtons();
     render();
 
+    var stock = fetch('/api/stock', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : { sold: [] }; })
+      .catch(function () { return { sold: [] }; });
+
     fetch('/catalog.json')
       .then(function (r) { return r.json(); })
       .then(function (list) {
-        catalog = list;
-        list.forEach(function (p) { byId[p.id] = p; });
-        render();
+        return stock.then(function (st) {
+          (st.sold || []).forEach(function (id) { sold[id] = true; });
+          catalog = list;
+          list.forEach(function (p) { byId[p.id] = p; });
+          markSold();
+          render();
+        });
       })
       .catch(function () {
         fail('Could not load product prices.');

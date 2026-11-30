@@ -1,7 +1,10 @@
 // Cloudflare Worker: Stripe Checkout for Queen Bee Creations.
 //
-// Static assets are served before this runs (see wrangler.jsonc), so the only
-// request that reaches here is POST /api/checkout.
+// Static assets are served before this runs (see wrangler.jsonc), so only the
+// API routes reach here:
+//   POST /api/checkout  start a Stripe Checkout session
+//   GET  /api/stock     list of sold one-of-a-kind product ids
+//   POST /api/confirm   mark a paid session's one-of-a-kind pieces as sold
 //
 // SECURITY: the browser sends product IDs and quantities only. Prices come from
 // catalog.json on this side of the wire. Never trust a price from the client.
@@ -16,6 +19,47 @@ const MAX_QTY_PER_ITEM = 25;
 const MAX_LINE_ITEMS = 20;
 
 const BY_ID = new Map(CATALOG.map((p) => [p.id, p]));
+
+// Seasonal collection pieces are one-of-a-kind: once bought, they're gone.
+// BeeSpoke laser kits are cut to order, so they never sell out.
+// Keep in sync with isOneOff() in public/cart.js.
+const isOneOff = (p) => p.page !== 'beespoke-laser';
+const soldKey = (id) => `sold:${id}`;
+
+async function soldIds(env) {
+  const ids = [];
+  let cursor;
+  do {
+    const page = await env.STOCK.list({ prefix: 'sold:', cursor });
+    for (const k of page.keys) ids.push(k.name.slice(5));
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  return ids;
+}
+
+// Looks the session up at Stripe (never trusts the browser), and if it's paid,
+// marks every one-of-a-kind piece in it as sold. Safe to call repeatedly.
+async function confirmSession(env, sessionId) {
+  const res = await fetch(
+    `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}` +
+      '?expand[]=line_items.data.price.product',
+    { headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` } }
+  );
+  if (!res.ok) return { ok: false, status: res.status };
+  const session = await res.json();
+  if (session.payment_status !== 'paid') return { ok: false, status: 409 };
+
+  const sold = [];
+  for (const li of session.line_items?.data || []) {
+    const id = li.price?.product?.metadata?.product_id;
+    const product = BY_ID.get(id);
+    if (product && isOneOff(product)) {
+      await env.STOCK.put(soldKey(id), session.id);
+      sold.push(id);
+    }
+  }
+  return { ok: true, sold };
+}
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -42,6 +86,26 @@ export default {
     // the storefront (see html_handling in wrangler.jsonc).
     if (url.pathname === '/') {
       return env.ASSETS.fetch(new URL('/index.html', url));
+    }
+
+    if (url.pathname === '/api/stock' && request.method === 'GET') {
+      return json({ sold: await soldIds(env) });
+    }
+
+    if (url.pathname === '/api/confirm' && request.method === 'POST') {
+      if (!env.STRIPE_SECRET_KEY) return json({ error: 'Not configured.' }, 503);
+      let sessionId;
+      try {
+        sessionId = (await request.json()).session_id;
+      } catch {
+        return json({ error: 'Malformed request.' }, 400);
+      }
+      if (typeof sessionId !== 'string' || !/^cs_[A-Za-z0-9_]{10,200}$/.test(sessionId)) {
+        return json({ error: 'Invalid session.' }, 400);
+      }
+      const result = await confirmSession(env, sessionId);
+      if (!result.ok) return json({ error: 'Could not confirm order.' }, result.status === 409 ? 409 : 400);
+      return json({ sold: result.sold });
     }
 
     if (url.pathname !== '/api/checkout') {
@@ -84,8 +148,15 @@ export default {
       }
 
       const qty = Math.floor(Number(entry.qty));
-      if (!Number.isFinite(qty) || qty < 1 || qty > MAX_QTY_PER_ITEM) {
-        return json({ error: 'Invalid quantity.' }, 400);
+      const maxQty = isOneOff(product) ? 1 : MAX_QTY_PER_ITEM;
+      if (!Number.isFinite(qty) || qty < 1 || qty > maxQty) {
+        return json({ error: `Invalid quantity for "${product.name}".` }, 400);
+      }
+      if (isOneOff(product) && (await env.STOCK.get(soldKey(product.id)))) {
+        return json(
+          { error: `Sorry, "${product.name}" just sold. Remove it from your cart, or message me about a custom one.` },
+          409
+        );
       }
 
       line_items.push({

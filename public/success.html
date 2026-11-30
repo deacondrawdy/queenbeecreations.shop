@@ -82,6 +82,18 @@
   <script>
     // The cart survived the trip to Stripe; the order is paid, so clear it.
     try { localStorage.removeItem('qbc.cart.v1'); } catch (e) {}
+
+    // Mark one-of-a-kind pieces as sold. The Worker verifies the session with
+    // Stripe itself, so this can't be faked from the browser.
+    var sid = new URLSearchParams(location.search).get('session_id');
+    if (sid) {
+      fetch('/api/confirm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: sid }),
+        keepalive: true
+      }).catch(function () {});
+    }
   </script>
 </body>
 </html>
