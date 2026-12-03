@@ -157,7 +157,7 @@
     "name": "Gingerbread Man Cookie Box",
     "desc": "A plump gingerbread man grinning from his candy-trimmed box — all the cozy-kitchen charm of fresh-baked cookies, no oven required.",
     "image": "/img/products/christmas/gingerbread-man-box.jpg",
-    "price_cents": null
+    "price_cents": 4000
   },
   {
     "id": "christmas-peppermint-hot-cocoa-stack",
@@ -165,7 +165,7 @@
     "name": "Peppermint Hot Cocoa Stack",
     "desc": "A stacked \"Cocoa Shop\" tier piled with peppermint hot-cocoa sweetness — the coziest little corner of Christmas, mug optional.",
     "image": "/img/products/christmas/hot-cocoa-stack.jpg?v=2",
-    "price_cents": null
+    "price_cents": 3000
   },
   {
     "id": "christmas-cozy-christmas-snowman",
@@ -173,7 +173,7 @@
     "name": "Cozy Christmas Snowman",
     "desc": "A jolly snowman wishing you \"A Cozy Christmas to All\" — merry, bright, and handmade for the mantel.",
     "image": "/img/products/christmas/cozy-christmas-snowman.jpg",
-    "price_cents": null
+    "price_cents": 3500
   },
   {
     "id": "christmas-reindeer-feed",
@@ -181,7 +181,7 @@
     "name": "Reindeer Feed",
     "desc": "A jar of magic \"Reindeer Feed\" to sprinkle out on Christmas Eve — a sweet bit of holiday tradition for the little believers.",
     "image": "/img/products/christmas/reindeer-feed.jpg",
-    "price_cents": null
+    "price_cents": 4000
   },
   {
     "id": "christmas-who-hash",
@@ -189,7 +189,8 @@
     "name": "Who Hash",
     "desc": "Straight from Grinch's Grocery — a tin of \"Who Hash\" for your whoviest Christmas display. A wink to every Who down in Whoville.",
     "image": "/img/products/christmas/who-hash.jpg",
-    "price_cents": null
+    "price_cents": 1000,
+    "restockable": true
   },
   {
     "id": "christmas-gingerbread-cookies",
@@ -197,7 +198,7 @@
     "name": "Gingerbread Cookies",
     "desc": "A batch of handmade gingerbread heart cookies, gingham trim and all — the scent of Christmas baking, made to keep.",
     "image": "/img/products/christmas/gingerbread-cookies.jpg",
-    "price_cents": null
+    "price_cents": 3000
   },
   {
     "id": "christmas-hand-rolled-candy-canes",
@@ -205,7 +206,7 @@
     "name": "Hand-Rolled Candy Canes",
     "desc": "A bundle of hand-rolled candy canes tucked into winter greenery — peppermint-striped and merry, the classic Christmas sweet.",
     "image": "/img/products/christmas/candy-canes.jpg",
-    "price_cents": null
+    "price_cents": 3000
   },
   {
     "id": "fall-small-slice-of-harvest-happiness",
@@ -221,7 +222,7 @@
     "name": "Pumpkin Mini Pie",
     "desc": "A fake-bake mini pumpkin pie so realistic you'll reach for a fork — golden crust, zero calories, all autumn coziness.",
     "image": "/img/products/thanksgiving/pumpkin-mini-pie.jpg",
-    "price_cents": null
+    "price_cents": 1800
   },
   {
     "id": "winter-black-hat-snowman",
@@ -229,7 +230,7 @@
     "name": "Black Hat Snowman",
     "desc": "A dapper snowman in a black top hat and cozy scarf — frosty, friendly, and ready to brighten the longest winter nights.",
     "image": "/img/products/winter/black-hat-snowman.jpg",
-    "price_cents": null
+    "price_cents": 3500
   },
   {
     "id": "winter-candied-ice-snowman",
@@ -237,7 +238,7 @@
     "name": "Candied Ice Snowman",
     "desc": "A frosty blue snowman dusted in candied ice — all sparkle and chill, like the season's first snowfall in handmade form.",
     "image": "/img/products/winter/candied-ice-snowman.jpg",
-    "price_cents": null
+    "price_cents": 3000
   },
   {
     "id": "beespoke-the-spellbound-sisters",

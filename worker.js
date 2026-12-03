@@ -93,9 +93,10 @@ const MAX_LINE_ITEMS = 20;
 const BY_ID = new Map(CATALOG.map((p) => [p.id, p]));
 
 // Seasonal collection pieces are one-of-a-kind: once bought, they're gone.
-// BeeSpoke laser kits are cut to order, so they never sell out.
+// BeeSpoke laser kits are cut to order, so they never sell out, and so does any
+// catalog item marked "restockable": true (e.g. Who Hash, sold by the piece).
 // Keep in sync with isOneOff() in public/cart.js.
-const isOneOff = (p) => p.page !== 'beespoke-laser';
+const isOneOff = (p) => p.page !== 'beespoke-laser' && !p.restockable;
 const soldKey = (id) => `sold:${id}`;
 
 async function soldIds(env) {

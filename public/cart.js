@@ -37,8 +37,9 @@
   var open = false;
 
   // Seasonal collection pieces are one-of-a-kind (one in stock). BeeSpoke
-  // laser kits are cut to order. Keep in sync with isOneOff() in worker.js.
-  function isOneOff(p) { return p && p.page !== 'beespoke-laser'; }
+  // laser kits are cut to order, and items marked "restockable": true in
+  // catalog.json never sell out. Keep in sync with isOneOff() in worker.js.
+  function isOneOff(p) { return p && p.page !== 'beespoke-laser' && !p.restockable; }
   function maxQty(id) { return isOneOff(byId[id]) ? 1 : 25; }
 
   function customOrderHref(name) {
